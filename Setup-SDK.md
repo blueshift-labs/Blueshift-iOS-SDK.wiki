@@ -50,3 +50,14 @@ An example for a url scheme which perfoms deeplinking through say two view contr
 viewcontroller1 and viewcontroller2) is as follows:
 
     blueshiftdemoapp://com.blueshift.demoapp/viewcontroller1/viewcontroller2
+
+##Setting user info##
+The `BlueShiftUserInfo` class helps sending the user related details to Blueshift. If the values are set after sign in, then they will be used for building the events params next time onwards. Here is an example of setting retailer customer id and email after user sign in.
+
+    // sign in complete
+    [BlueShiftUserInfo sharedUserInfo] setEmail:@"Email ID here"];
+    [[BlueShiftUserInfo sharedUserInfo] setRetailerCustomerID:@"Customer ID here"];
+
+    // It is important to save the instance once an updation is made on UserInfo
+    [[BlueShiftUserInfo sharedUserInfo] save];
+
