@@ -45,10 +45,21 @@ You just created the pod file and opened it using Xcode!
 Copy and paste the following lines into the Xcode window:  
     
     platform :ios, '7.0'
-    pod 'AFNetworking', '~> 2.5'
+    pod 'BlueShift-iOS-SDK'
 
-If you are using Swift, be sure to add use_frameworks! and set your target to iOS 8+:
+If you are using Swift, be sure to add `use_frameworks!` and set your target to iOS 8+:
 
-   platform :ios, '8.0'
-   use_frameworks!
+    platform :ios, '8.0'  
+    use_frameworks!  
+
+## Step 3: Install Dependencies
+
+Now you can install the dependencies in your project by Terminal:
+
+    $ pod install
+
+From now on, be sure to always open the generated Xcode workspace (`.xcworkspace`) instead of the project file when building your project (`.xcodeproj`):
+
+    $ open <ProjectName>.xcworkspace
+
 
