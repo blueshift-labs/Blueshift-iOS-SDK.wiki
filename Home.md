@@ -22,30 +22,27 @@ The current version of the SDK supports the following features:
 
 
 
-## Integration ##
+## Step 1: Download CocoaPods
 
-### 1. Add as module ###
-The sdk can be integrated into your application using simple steps.
-  1. Clone this project into your machine
-  2. Add this project as a library module
+[CocoaPods](http://cocoapods.org) is a dependency manager for Objective-C, which automates and simplifies the process of using 3rd-party libraries like AFNetworking in your projects.
 
-### 2. Using .AAR file ###
-  1. Download the latest version of `blueshift-android-sdk` file from [here] (#)
-  2. Add it into your `/libs` folder.
-  3. Modify your `build.gradle` file to contain following code.
+CocoaPods is distributed as a ruby gem, and is installed by running the following commands in Terminal.app:
 
-```xml
-repositories {
-    flatDir {
-        dirs 'libs'
-    }
-}
+    $ sudo gem install cocoapods
+    $ pod setup
 
-dependencies {
-    compile(name: 'blueshift-android-sdk', ext: 'aar')
-}
-```
+> Depending on your Ruby installation, you may not have to run as `sudo` to install the cocoapods gem.
 
-### 3. From jCenter ###
+## Step 2: Create a Podfile
 
-// Todo: add the library in jCenter
+Project dependencies to be managed by CocoaPods are specified in a file called `Podfile`. Create this file in the same directory as your Xcode project (`.xcodeproj`) file:
+
+    $ touch Podfile
+    $ open -a Xcode Podfile
+
+You just created the pod file and opened it using Xcode! Ready to add some content to the empty pod file?
+
+Copy and paste the following lines into the Xcode window:  
+    
+    platform :ios, '7.0'
+    pod 'AFNetworking', '~> 2.5'
