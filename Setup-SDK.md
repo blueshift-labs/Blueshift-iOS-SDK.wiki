@@ -57,7 +57,9 @@ The `BlueShiftUserInfo` class helps sending the user related details to Blueshif
     // sign in complete
     [BlueShiftUserInfo sharedUserInfo] setEmail:@"Email ID here"];
     [[BlueShiftUserInfo sharedUserInfo] setRetailerCustomerID:@"Customer ID here"];
-
+    
+    // add other user info initializations here.
+    
     // It is important to save the instance once an updation is made on BlueShiftUserInfo
     [[BlueShiftUserInfo sharedUserInfo] save];
 
