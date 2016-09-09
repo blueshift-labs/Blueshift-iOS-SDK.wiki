@@ -65,4 +65,4 @@ The `BlueShiftUserInfo` class helps sending the user related details to Blueshif
 For handling silent push in background mode, app need to enable Remote Notifications in Xcode's Project Editor / Capabilities tab by switching Background Modes to ON and then checking off Remote Notifications.
 
 ##Next step##
-Next step is to start [tracking events!] (https://github.com/blueshift-labs/Blueshift-Android-SDK/wiki/Tracking-Events)
+Next step is to start [tracking events!] (https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/Events-tracked-by-SDK)
