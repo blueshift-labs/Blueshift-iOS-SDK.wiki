@@ -24,7 +24,7 @@ The current version of the SDK supports the following features:
 
 ## Step 1: Download CocoaPods
 
-[CocoaPods](http://cocoapods.org) is a dependency manager for Objective-C, which automates and simplifies the process of using 3rd-party libraries like AFNetworking in your projects.
+[CocoaPods](http://cocoapods.org) is a dependency manager for Objective-C, which automates and simplifies the process of using 3rd-party libraries.
 
 CocoaPods is distributed as a ruby gem, and is installed by running the following commands in Terminal.app:
 
@@ -40,9 +40,15 @@ Project dependencies to be managed by CocoaPods are specified in a file called `
     $ touch Podfile
     $ open -a Xcode Podfile
 
-You just created the pod file and opened it using Xcode! Ready to add some content to the empty pod file?
+You just created the pod file and opened it using Xcode!
 
 Copy and paste the following lines into the Xcode window:  
     
     platform :ios, '7.0'
     pod 'AFNetworking', '~> 2.5'
+
+If you are using Swift, be sure to add use_frameworks! and set your target to iOS 8+:
+
+   platform :ios, '8.0'
+   use_frameworks!
+
