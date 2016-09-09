@@ -1,6 +1,6 @@
 
 
-## Blueshift-Android-SDK ##
+## Blueshift-iOS-SDK ##
 
 Blueshift recently launched its mobile SDK to make it easier for marketers to integrate their mobile app with Blueshift’s near real-time event processing platform and send personalized rich push notifications to their customers. 
 
