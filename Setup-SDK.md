@@ -31,7 +31,7 @@ add the following code inside `- (BOOL)application:(UIApplication *)application 
     [BlueShift initWithConfiguration:config];
     
     return YES;
-}
+    }
 
 ####Format for deeplinking URL####
 
