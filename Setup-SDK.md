@@ -33,17 +33,17 @@ add the following code inside `- (BOOL)application:(UIApplication *)application 
     return YES;
 }
 
-###Format for deeplinking URL###
+####Format for deeplinking URL####
 
-<scheme>://<scheme_identifier>/<view_controller_identifier_1>/../<view_controller_identifi
-er_n>
+`<scheme>://<scheme_identifier>/<view_controller_identifier_1>/../<view_controller_identifi
+er_n>`
 
-<scheme> ­ the scheme name, usually, app name here.
+`<scheme>` ­ the scheme name, usually, app name here.
 
-<scheme_identifier> ­ the identifier depicting the scheme ID, usually ,use the bundle
+`<scheme_identifier>` ­ the identifier depicting the scheme ID, usually ,use the bundle
 identifier here.
 
-<view_controller_identifier> ­ the unique storyboard ID representing the view controller.
+`<view_controller_identifier>` ­ the unique storyboard ID representing the view controller.
 
 An example for a url scheme which perfoms deeplinking through say two view controller (say
 
