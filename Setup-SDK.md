@@ -8,29 +8,29 @@ import BlueShift SDK header inside AppDelegate.h file
 add the following code inside `- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {`
 
     - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-    // Override point for customization after application launch.
+     // Override point for customization after application launch.
     
-    // Obtain an instance of BlueShiftConfig ...
-    BlueShiftConfig *config = [BlueShiftConfig config];
+     // Obtain an instance of BlueShiftConfig ...
+     BlueShiftConfig *config = [BlueShiftConfig config];
     
-    // Set the api Key for the config ...
-    [config setApiKey:@"Your API Key here"];
+     // Set the api Key for the config ...
+     [config setApiKey:@"Your API Key here"];
     
-    // Set the applications launch Options for SDK to track ...
-    [config setApplicationLaunchOptions:launchOptions];
+     // Set the applications launch Options for SDK to track ...
+     [config setApplicationLaunchOptions:launchOptions];
 
-    // Set the Three Predefined DeepLinking URL's ...
-    [config setProductPageURL:[NSURL URLWithString:@"Product page URL here"]];
-    [config setCartPageURL:[NSURL URLWithString:@"Cart page URL here"]];
-    [config setOfferPageURL:[NSURL URLWithString:@"Offer page URL here"]];
+     // Set the Three Predefined DeepLinking URL's ...
+     [config setProductPageURL:[NSURL URLWithString:@"Product page URL here"]];
+     [config setCartPageURL:[NSURL URLWithString:@"Cart page URL here"]];
+     [config setOfferPageURL:[NSURL URLWithString:@"Offer page URL here"]];
 
-    // Set Batch upload interval period in seconds
-    [[BlueShiftBatchUploadConfig sharedInstance] setBatchUploadTimer:60.0];
+     // Set Batch upload interval period in seconds
+     [[BlueShiftBatchUploadConfig sharedInstance] setBatchUploadTimer:60.0];
     
-    // Initialize the configuration ...
-    [BlueShift initWithConfiguration:config];
+     // Initialize the configuration ...
+     [BlueShift initWithConfiguration:config];
     
-    return YES;
+     return YES;
     }
 
 ####Format for deeplinking URL####
