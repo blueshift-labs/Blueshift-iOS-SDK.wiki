@@ -78,86 +78,216 @@ If any additional parameters are to be sent along.
 
 ## 5. Add to Cart ##
 
-The `trackAddToCart()` method can be used for tracking add to cart event. This can be called when the add to cart button is clicked. Or when the add to cart API call is complete.
+The `trackAddToCartWithSKU` method can be used for tracking add to cart event. This can be called when the add to cart button is clicked. Or when the add to cart API call is complete.
 
-Assume that the `product` object in the following code is an instance of host app's product model.
+    - (void)trackAddToCartWithSKU:(NSString *)sku andQuantity:(NSInteger)quantity canBatchThisEvent:(BOOL)isBatchEvent;
 
+    [[BlueShift sharedInstance] trackAddToCartWithSKU:@"Product SKU here" andQuantity:quantity canBatchThisEvent:YES/NO];
 
 If any additional parameters are to be sent along.
+    
+    - (void)trackAddToCartWithSKU:(NSString *)sku andQuantity:(NSInteger)quantity andParameters:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
 
-
+    [[BlueShift sharedInstance] trackAddToCartWithSKU:@"Product SKU here" andQuantity:quantity andParameters:parametersDictionary canBatchThisEvent:YES/NO];
 
 ## 6. Checkout Cart ##
 
-The `trackCheckoutCart()` method tracks the cart checkout event. The first argument to the method is array of products. This product model is included in the SDK. You may create instances and set the values in it using your product instance.
+The `trackCheckOutCartWithProducts` method tracks the cart checkout event. The first argument to the method is array of products. This product model is included in the SDK. You may create instances and set the values in it using your product instance.
 
-Assume the `cart` object contains all the required values.
+    - (void)trackCheckOutCartWithProducts:(NSArray *)products andRevenue:(float)revenue andDiscount:(float)discount andCoupon:(NSString *)coupon canBatchThisEvent:(BOOL)isBatchEvent;
 
+    BlueShiftProduct *product1 = [[BlueShiftProduct alloc] init];
+    [product1 setSku:@"PROM001"];
+    [product1 setPrice:100];
+    [product1 setQuantity:1];
+
+    BlueShiftProduct *product2 = [[BlueShiftProduct alloc] init];
+    [product2 setSku:@"SERSGQ002"];
+    [product2 setPrice:10];
+    [product2 setQuantity:2];
+
+    BlueShiftProduct *product3 = [[BlueShiftProduct alloc] init];
+    [product3 setSku:@"FERW006"];
+    [product3 setPrice:105];
+    [product3 setQuantity:1];
+    
+    products = @[product1, product2, product3];
+
+    [[BlueShift sharedInstance] trackCheckOutCartWithProducts:products andRevenue:revenue andDiscount:discount andCoupon:coupon canBatchThisEvent:YES/NO];
 
 If any additional parameters are to be sent along.
+
+    - (void)trackCheckOutCartWithProducts:(NSArray *)products andRevenue:(float)revenue andDiscount:(float)discount andCoupon:(NSString *)coupon andParameters:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
+
+    BlueShiftProduct *product1 = [[BlueShiftProduct alloc] init];
+    [product1 setSku:@"PROM001"];
+    [product1 setPrice:100];
+    [product1 setQuantity:1];
+
+    BlueShiftProduct *product2 = [[BlueShiftProduct alloc] init];
+    [product2 setSku:@"SERSGQ002"];
+    [product2 setPrice:10];
+    [product2 setQuantity:2];
+
+    BlueShiftProduct *product3 = [[BlueShiftProduct alloc] init];
+    [product3 setSku:@"FERW006"];
+    [product3 setPrice:105];
+    [product3 setQuantity:1];
+    
+    products = @[product1, product2, product3];
+
+    [[BlueShift sharedInstance] trackCheckOutCartWithProducts:products andRevenue:revenue andDiscount:discount andCoupon:coupon andParameters:parametersDictionary canBatchThisEvent:YES/NO];
 
 ## 7. Products purchase ##
 
-The `trackProductsPurchase()` allows the developer to track a completed product purchase.
+The `trackProductsPurchased` allows the developer to track a completed product purchase.
 
-Assume that the `order' object contains all the required values.
+
+
+    - (void)trackProductsPurchased:(NSArray *)products withOrderID:(NSString *)orderID andRevenue:(float)revenue andShippingCost:(float)shippingCost andDiscount:(float)discount andCoupon:(NSString *)coupon canBatchThisEvent:(BOOL)isBatchEvent;
+
+    BlueShiftProduct *product1 = [[BlueShiftProduct alloc] init];
+    [product1 setSku:@"PROM001"];
+    [product1 setPrice:100];
+    [product1 setQuantity:1];
+
+    BlueShiftProduct *product2 = [[BlueShiftProduct alloc] init];
+    [product2 setSku:@"SERSGQ002"];
+    [product2 setPrice:10];
+    [product2 setQuantity:2];
+
+    BlueShiftProduct *product3 = [[BlueShiftProduct alloc] init];
+    [product3 setSku:@"FERW006"];
+    [product3 setPrice:105];
+    [product3 setQuantity:1];
+    
+    products = @[product1, product2, product3];
+
+    [[BlueShift sharedInstance] trackProductsPurchased:products withOrderID:orderID andRevenue:revenue andShippingCost:shippingCost andDiscount:discount andCoupon:coupon canBatchThisEvent:YES/NO];
 
 
 If any additional parameters are to be sent along.
 
+    - (void)trackProductsPurchased:(NSArray *)products withOrderID:(NSString *)orderID andRevenue:(float)revenue andShippingCost:(float)shippingCost andDiscount:(float)discount andCoupon:(NSString *)coupon andParameters:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
+
+    BlueShiftProduct *product1 = [[BlueShiftProduct alloc] init];
+    [product1 setSku:@"PROM001"];
+    [product1 setPrice:100];
+    [product1 setQuantity:1];
+
+    BlueShiftProduct *product2 = [[BlueShiftProduct alloc] init];
+    [product2 setSku:@"SERSGQ002"];
+    [product2 setPrice:10];
+    [product2 setQuantity:2];
+
+    BlueShiftProduct *product3 = [[BlueShiftProduct alloc] init];
+    [product3 setSku:@"FERW006"];
+    [product3 setPrice:105];
+    [product3 setQuantity:1];
+    
+    products = @[product1, product2, product3];
+
+    [[BlueShift sharedInstance] trackProductsPurchased:products withOrderID:orderID andRevenue:revenue andShippingCost:shippingCost andDiscount:discount andCoupon:coupon andParameters:parameters canBatchThisEvent:YES/NO];
 
 ## 8. Purchase cancel ##
 
-The `trackPurchaseCancel()` tracks the cancellation event for an completed order.
+The `trackPurchaseCancelForOrderID` tracks the cancellation event for an completed order.
 
-Assume the object `order` contains the required fields.
+    - (void)trackPurchaseCancelForOrderID:(NSString *)orderID canBatchThisEvent:(BOOL)isBatchEvent;
 
+    [[BlueShift sharedInstance] trackPurchaseCancelForOrderID:orderID canBatchThisEvent:YES/NO];
 
 If any additional parameters are to be sent along.
 
+    - (void)trackPurchaseCancelForOrderID:(NSString *)orderID andParameters:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
+
+    [[BlueShift sharedInstance] trackPurchaseCancelForOrderID:orderID andParameters:parameters canBatchThisEvent:YES/NO];
 
 ## 9. Purchase return ##
-The `trackPurchaseReturn()` method tracks the purchase return. You may call this api once the purchase return Api call is complete.
+The `trackPurchaseReturnForOrderID` method tracks the purchase return. You may call this api once the purchase return Api call is complete.
 
-Assume `order` is an order which is returned.
+    - (void)trackPurchaseReturnForOrderID:(NSString *)orderID andProducts:(NSArray *)products canBatchThisEvent:(BOOL)isBatchEvent;
+ 
+    BlueShiftProduct *product1 = [[BlueShiftProduct alloc] init];
+    [product1 setSku:@"PROM001"];
+    [product1 setPrice:100];
+    [product1 setQuantity:1];
 
+    BlueShiftProduct *product2 = [[BlueShiftProduct alloc] init];
+    [product2 setSku:@"SERSGQ002"];
+    [product2 setPrice:10];
+    [product2 setQuantity:2];
+
+    BlueShiftProduct *product3 = [[BlueShiftProduct alloc] init];
+    [product3 setSku:@"FERW006"];
+    [product3 setPrice:105];
+    [product3 setQuantity:1];
+    
+    products = @[product1, product2, product3];
+
+    [[BlueShift sharedInstance] trackPurchaseReturnForOrderID:orderID andProducts:products canBatchThisEvent:YES/NO];
 
 If any additional parameters are to be sent along.
 
+    - (void)trackPurchaseReturnForOrderID:(NSString *)orderID andProducts:(NSArray *)products andParameters:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
+
+    BlueShiftProduct *product1 = [[BlueShiftProduct alloc] init];
+    [product1 setSku:@"PROM001"];
+    [product1 setPrice:100];
+    [product1 setQuantity:1];
+
+    BlueShiftProduct *product2 = [[BlueShiftProduct alloc] init];
+    [product2 setSku:@"SERSGQ002"];
+    [product2 setPrice:10];
+    [product2 setQuantity:2];
+
+    BlueShiftProduct *product3 = [[BlueShiftProduct alloc] init];
+    [product3 setSku:@"FERW006"];
+    [product3 setPrice:105];
+    [product3 setQuantity:1];
+    
+    products = @[product1, product2, product3];
+
+    [[BlueShift sharedInstance] trackPurchaseReturnForOrderID:orderID andProducts:products andParameters:parameters canBatchThisEvent:YES/NO];
 
 ## 10. Product search ##
 
-The `trackProductSearch()` helps tracking the search events inside host app. Call this method when a search is performed.
+The `trackProductSearchWithSkuArray` helps tracking the search events inside host app. Call this method when a search is performed.
 
 The method has 3 implementation, with optional filters and extra arguments.
 
-
+    - (void)trackProductSearchWithSkuArray:(NSArray *)skuArray andNumberOfResults:(NSInteger)numberOfResults andPageNumber:(NSInteger)pageNumber andQuery:(NSString *)query andParameters:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
 
 With optional filters.
 
+    - (void)trackProductSearchWithSkuArray:(NSArray *)skuArray andNumberOfResults:(NSInteger)numberOfResults andPageNumber:(NSInteger)pageNumber andQuery:(NSString *)query andFilters:(NSDictionary *)filters canBatchThisEvent:(BOOL)isBatchEvent;
 
 
 With optionalAttr values
 
+    - (void)trackProductSearchWithSkuArray:(NSArray *)skuArray andNumberOfResults:(NSInteger)numberOfResults andPageNumber:(NSInteger)pageNumber andQuery:(NSString *)query andFilters:(NSDictionary *)filters andParameters:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
 
 ## 11. Email List ##
 
 ### i. Subscribe for email list ###
 
-The `trackEmailListSubscription()` method can be used for tracking email subscription event.
+The `trackEmailListSubscriptionForEmail` method can be used for tracking email subscription event.
 
-
+    - (void)trackEmailListSubscriptionForEmail:(NSString *)email canBatchThisEvent:(BOOL)isBatchEvent;
 
 With optional additional parameters
 
-
+    - (void)trackEmailListSubscriptionForEmail:(NSString *)email andParameters:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
 
 ### ii. Unsubscribe from email list ###
 
-The `trackEmailListUnsubscription()` method can be used for tracking email unsubscription event.
+The `trackEmailListUnsubscriptionForEmail` method can be used for tracking email unsubscription event.
 
+    - (void)trackEmailListUnsubscriptionForEmail:(NSString *)email canBatchThisEvent:(BOOL)isBatchEvent;
 
 With optional additional parameters
+
+    - (void)trackEmailListUnsubscriptionForEmail:(NSString *)email andParameters:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
 
 
 ## 12. Subscriptions ##
@@ -166,33 +296,41 @@ The APIs under this section is used to track the events on a subscription.
 
 ### i. Initialize ###
 
-Initializes the subscription. If the subscription state is `SubscriptionState.START` or `SubscriptionState.UPGRADE` event "subscription_upgrade" is fired, else if the state is `SubscriptionState.DOWNGRADE`, then event "subscription_downgrade" is fired.
 
+Initializes the subscription. If the subscription state is `BlueShiftSubscriptionStateStart` or `BlueShiftSubscriptionStateUpgrade` event "subscription_upgrade" is fired, else if the state is `BlueShiftSubscriptionStateDowngrade`, then event "subscription_downgrade" is fired.
+
+    - (void)trackSubscriptionInitializationForSubscriptionState:(BlueShiftSubscriptionState)subscriptionState andCycleType:(NSString *)cycleType andCycleLength:(NSInteger)cycleLength andSubscriptionType:(NSString *)subscriptionType andPrice:(float)price andStartDate:(NSTimeInterval)startDate canBatchThisEvent:(BOOL)isBatchEvent;
 
 With optional additional parameters
 
+    - (void)trackSubscriptionInitializationForSubscriptionState:(BlueShiftSubscriptionState)subscriptionState andCycleType:(NSString *)cycleType andCycleLength:(NSInteger)cycleLength andSubscriptionType:(NSString *)subscriptionType andPrice:(float)price andStartDate:(NSTimeInterval)startDate andParameters:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
 
 ### ii. Pause ###
 
-The `trackSubscriptionPause()` method will downgrade your currently active subscription.
+The `trackSubscriptionPause` method will downgrade your currently active subscription.
 
+    - (void)trackSubscriptionPauseWithBatchThisEvent:(BOOL)isBatchEvent;
 
 With optional additional parameters
 
-
+    - (void)trackSubscriptionPauseWithParameters:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
 
 ### iii. Resume/UnPause ###
 
-The `trackSubscriptionUnpause()` method will downgrade your currently paused subscription.
+The `trackSubscriptionUnpause` method will downgrade your currently paused subscription.
 
+    - (void)trackSubscriptionUnpauseWithBatchThisEvent:(BOOL)isBatchEvent;
 
 With optional additional parameters
 
+    - (void)trackSubscriptionUnpauseWithParameters:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
 
 ### iv. Cancel ###
 
-The `trackSubscriptionCancel()` can be used for tracking the cancellation of currently running subscription.
+The `trackSubscriptionCancel` can be used for tracking the cancellation of currently running subscription.
 
+    - (void)trackSubscriptionCancelWithBatchThisEvent:(BOOL)isBatchEvent;
 
 With optional additional parameters
 
+    - (void)trackSubscriptionCancelWithParamters:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
