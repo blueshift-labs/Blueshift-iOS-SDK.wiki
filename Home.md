@@ -7,7 +7,7 @@ Blueshift recently launched its mobile SDK to make it easier for marketers to in
 The current version of the SDK supports the following features:
 
 1. Native ability to render push notifications. The SDK currently supports the following formats:
-   * Banner and lock screen push notifications for iOS
+   * Banner and lock screen push notifications for Android and iOS
    * Image based push notifications for Android
    * Interactive push notifications - Include to call to actions buttons right within your push notifications
    * Alert box notifications for Android and iOS (coming soon)
