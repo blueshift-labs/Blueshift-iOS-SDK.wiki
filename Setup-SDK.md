@@ -67,4 +67,4 @@ To receive silent push notifications your application needs to enable Remote Not
 
 [TODO] Insert screenshot 
 
-Next step is to start [Tracking Events] (https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/Events-tracked-by-SDK)
+Next step is to start [Tracking Events] (https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/Tracking-Events)
