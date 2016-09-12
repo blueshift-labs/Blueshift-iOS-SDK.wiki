@@ -38,16 +38,16 @@ add the following code inside `- (BOOL)application:(UIApplication *)application 
 `<scheme>://<scheme_identifier>/<view_controller_identifier_1>/../<view_controller_identifi
 er_n>`
 
-`<scheme>` ­ the scheme name, usually, app name here.
+`<scheme>` ­ the scheme name, this is generally your application name.
 
-`<scheme_identifier>` ­ the identifier depicting the scheme ID, usually ,use the bundle
-identifier here.
+`<scheme_identifier>` ­ the identifier depicting the scheme ID, usually, the bundle
+identifier.
 
 `<view_controller_identifier>` ­ the unique storyboard ID representing the view controller.
 
-An example for a url scheme which perfoms deeplinking through say two view controller (say
+Below is an example for a url scheme which enables deeplinking through two view controllers (
 
-viewcontroller1 and viewcontroller2) is as follows:
+viewcontroller1 and viewcontroller2):
 
     blueshiftdemoapp://com.blueshift.demoapp/viewcontroller1/viewcontroller2
 
