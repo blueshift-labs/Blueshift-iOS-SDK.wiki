@@ -62,4 +62,4 @@ From now on, be sure to always open the generated Xcode workspace (`.xcworkspace
 
     $ open <ProjectName>.xcworkspace
 
-Next [Setup SDK] https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/Setup-SDK
+Next [Setup SDK] (https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/Setup-SDK)
