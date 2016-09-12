@@ -2,6 +2,6 @@
 * [Integration] (https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki#integration)
 * [Setup SDK] (https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/Setup-SDK)
 * [Batch & Real time events] (https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/Batch-&-Real-time-events)
-* [Events API] (https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/Tracking-Events)
+* [Tracking Events] (https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/Tracking-Events)
 * [Events tracked by SDK] (https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/Events-tracked-by-SDK)
 * [Notifications] (https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/Push-Notifications)
