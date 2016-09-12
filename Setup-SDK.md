@@ -33,6 +33,7 @@ add the following code inside `- (BOOL)application:(UIApplication *)application 
      return YES;
     }
 
+Learn more about Batch and Real-time events [here] (https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/Batch-&-Real-time-events)
 ####Format for deeplinking URL####
 
 `<scheme>://<scheme_identifier>/<view_controller_identifier_1>/../<view_controller_identifi
@@ -50,7 +51,7 @@ Below is an example for a url scheme which enables deeplinking through two view 
     blueshiftdemoapp://com.blueshift.demoapp/viewcontroller1/viewcontroller2
 
 ##Setting user info##
-The `BlueShiftUserInfo` class helps sending the user related details to Blueshift. If the values are set after sign in, they will be used for building the events params for all events going forward. Here is an example of setting retailer customer id and email after user sign in.
+The `BlueShiftUserInfo` class helps sending the user related details to Blueshift. If the values are set after sign in, they will be used for building the events params for all events going forward. Here is an example of setting customer id and email after user sign in.
 
     // sign in complete
     [BlueShiftUserInfo sharedUserInfo] setEmail:@"Email ID here"];
