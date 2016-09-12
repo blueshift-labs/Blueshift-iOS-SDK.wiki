@@ -45,14 +45,12 @@ identifier.
 
 `<view_controller_identifier>` ­ the unique storyboard ID representing the view controller.
 
-Below is an example for a url scheme which enables deeplinking through two view controllers (
-
-viewcontroller1 and viewcontroller2):
+Below is an example for a url scheme which enables deeplinking through two view controllers (viewcontroller1 and viewcontroller2):
 
     blueshiftdemoapp://com.blueshift.demoapp/viewcontroller1/viewcontroller2
 
 ##Setting user info##
-The `BlueShiftUserInfo` class helps sending the user related details to Blueshift. If the values are set after sign in, then they will be used for building the events params next time onwards. Here is an example of setting retailer customer id and email after user sign in.
+The `BlueShiftUserInfo` class helps sending the user related details to Blueshift. If the values are set after sign in, they will be used for building the events params for all events going forward. Here is an example of setting retailer customer id and email after user sign in.
 
     // sign in complete
     [BlueShiftUserInfo sharedUserInfo] setEmail:@"Email ID here"];
@@ -60,11 +58,12 @@ The `BlueShiftUserInfo` class helps sending the user related details to Blueshif
     
     // add other user info initializations here.
     
-    // It is important to save the instance once an updation is made on BlueShiftUserInfo
+    // It is important to save the instance of BlueShiftUserInfo after it has been updated  
     [[BlueShiftUserInfo sharedUserInfo] save];
 
 ##Permissions required##
-For handling silent push in background mode, app need to enable Remote Notifications in Xcode's Project Editor / Capabilities tab by switching Background Modes to ON and then checking off Remote Notifications.
+To receive silent push notifications your application needs to enable Remote Notifications in Xcode's Project Editor / Capabilities tab by switching Background Modes to ON and checking Remote Notifications.
 
-##Next step##
-Next step is to start [tracking events!] (https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/Events-tracked-by-SDK)
+[TODO] Insert screenshot 
+
+Now we are all set to start [tracking events!] (https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/Events-tracked-by-SDK)
