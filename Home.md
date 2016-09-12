@@ -21,8 +21,8 @@ The current version of the SDK supports the following features:
 8. Sync sending of batch events with Android Alarm manager to ensure optimal battery and network consumption by your app (Available only for Android)
 
 
-
-## Step 1: Download CocoaPods
+## Integration ##
+### Step 1: Download CocoaPods ###
 
 [CocoaPods](http://cocoapods.org) is a dependency manager for Objective-C, which automates and simplifies the process of using 3rd-party libraries.
 
@@ -33,7 +33,7 @@ CocoaPods is distributed as a ruby gem, and is installed by running the followin
 
 > Depending on your Ruby installation, you may not have to run as `sudo` to install the cocoapods gem.
 
-## Step 2: Create a Podfile
+### Step 2: Create a Podfile ###
 
 Project dependencies to be managed by CocoaPods are specified in a file called `Podfile`. Create this file in the same directory as your Xcode project (`.xcodeproj`) file:
 
@@ -52,7 +52,7 @@ If you are using Swift, be sure to add `use_frameworks!` and set your target to 
     platform :ios, '8.0'  
     use_frameworks!  
 
-## Step 3: Install Dependencies
+### Step 3: Install Dependencies ###
 
 Now you can install the dependencies in your project by Terminal:
 
