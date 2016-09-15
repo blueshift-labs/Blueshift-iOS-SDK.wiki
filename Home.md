@@ -45,7 +45,7 @@ You just created the pod file and opened it using Xcode!
 Copy and paste the following lines into the Xcode window:  
     
     platform :ios, '7.0'
-    pod 'BlueShift-iOS-SDK'
+    pod 'BlueShift-iOS-SDK', :git=> 'https://github.com/blueshift-labs/Blueshift-iOS-SDK'
 
 If you are using Swift, be sure to add `use_frameworks!` and set your target to iOS 8+:
 
