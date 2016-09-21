@@ -4,4 +4,4 @@
 * [Batch & Real time events] (https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/Batch-&-Real-time-events)
 * [Tracking Events] (https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/Tracking-Events)
 * [Events tracked by SDK] (https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/Events-tracked-by-SDK)
-* [Push Notifications & Alerts] (https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/Push-Notifications)
+* [Push Notifications & Alerts] (https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/Push-Notifications-&-Alerts)
