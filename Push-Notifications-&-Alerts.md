@@ -1,4 +1,4 @@
-The SDK supports rendering of simple, interactive and rich push notifications. The push notification framework supports custom landing pages and call to action buttons (view/buy). In addition, it also supports alert box notifications. 
+The SDK supports rendering of simple, interactive and rich push notifications. The push notification framework supports custom landing pages, call to action buttons (view/buy) and images, gif, audio, video in iOS version 10 and above. In addition, it also supports alert box notifications. 
 
 The application can override this notification framework by implementing its own notification rendering methods. If the application override the framework, it is important to call/implement the [notification events] (https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/Events-tracked-by-SDK#notification-tracking-events) to ensure accurate reporting. Below is an overview of the methods the application should override to implement its own notification framework. 
 
@@ -19,3 +19,67 @@ The application can override this notification framework by implementing its own
     }
 
 **Note: This will disable dialog notification rendering**
+
+##Enable attachment Push notifications in iOS 10 and above##
+iOS 10 has introduced push notification with images, gif, audio and video. This functionality run under app extension (Notification Service Extension), developer need to set up extension.
+
+###Set up Notification Service Extension###
+1. In Xcode 8 and above File -> New -> Target
+2. Select Notification Service Extension , press Next
+3. Fill the details in the pop up and press Finish.(Pop up ask you to add new schema, do it)
+4. It will create new group with the name you given. can see in directory panel in x code.
+5. Select the newly created target from the project target list
+6. You need to configure new bundle id and provisioning profiles for app extension in Apple developer portal.
+7. Fill the details in General Tab inside app extension target.
+8. Expand newly created group in left panel, it may contain NotificationService.h, NotificationService.m and Info.plist files
+9. open Info.plist file and add Application Transport Security
+
+For example, you can add a specific domain like:  
+
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSExceptionDomains</key>
+        <dict>
+          <key>yourserver.com</key>
+          <dict>
+             <!--Include to allow subdomains-->
+             <key>NSIncludesSubdomains</key>
+             <true/>
+             <!--Include to allow HTTP requests-->
+             <key>NSTemporaryExceptionAllowsInsecureHTTPLoads</key>
+             <true/>
+             <!--Include to specify minimum TLS version-->
+             <key>NSTemporaryExceptionMinimumTLSVersion</key>
+             <string>TLSv1.1</string>
+         </dict>
+       </dict>
+    </dict>
+
+The lazy option is: 
+
+    <key>NSAppTransportSecurity</key>
+    <dict>
+      <!--Include to allow all connections (DANGER)-->
+      <key>NSAllowsArbitraryLoads</key>
+      <true/>
+    </dict>
+
+10. open PushNotificationSevice.h and import header
+
+    `#import <BlueShift-iOS-SDK/BlueShiftPushNotification.h>`
+
+11. Call this method for downloading and showing attachment in push notfication  `- (NSArray *)integratePushNotificationWithMediaAttachementsForRequest:(UNNotificationRequest *)request;`
+
+inside PushNotificationService.m `- (void)didReceiveNotificationRequest:(UNNotificationRequest *)request withContentHandler:(void (^)(UNNotificationContent * _Nonnull))contentHandler {`
+
+     - (void)didReceiveNotificationRequest:(UNNotificationRequest *)request withContentHandler:(void (^)(UNNotificationContent * _Nonnull))contentHandler {
+
+       self.contentHandler = contentHandler;
+       self.bestAttemptContent = [request.content mutableCopy];
+    
+       // Modify the notification content here...
+       self.bestAttemptContent.attachments = [[BlueShiftPushNotification sharedInstance] integratePushNotificationWithMediaAttachementsForRequest:request];
+    
+       self.contentHandler(self.bestAttemptContent);
+    }
+    
