@@ -5,3 +5,4 @@
 * [Tracking Events] (https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/Tracking-Events)
 * [Events tracked by SDK] (https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/Events-tracked-by-SDK)
 * [Push Notifications & Alerts] (https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/Push-Notifications-&-Alerts)
+* [Push Notifications & Deep linking] (https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/Push-Notifications-&-Alerts)
