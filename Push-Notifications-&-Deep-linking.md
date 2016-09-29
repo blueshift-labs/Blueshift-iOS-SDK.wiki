@@ -1,6 +1,6 @@
 ##Deep linking by SDK##
 
-SDK provide default deep linking functionality for push notification categories `buy`, `view_cart and `promotion` by configuring deep linking URLs at the time of SDK initialization in `AppDelegate`.
+SDK provide default deep linking functionality for push notification categories `buy`, `view_cart` and `promotion` by configuring deep linking URLs at the time of SDK initialization in `AppDelegate`.
 
 Developer can override this behavior by implementing `BlueShifPushDelegate` methods inside `AppDelegate`,
 
@@ -31,4 +31,5 @@ SDK provides deep linking for other custom categories also, just need to pass de
 Override deep linking behavior while clicking on push notification(any custom category).
 
 If developer want deep linking for action button of any custom category need to implement following delegate in `AppDelegate`
+
     - (void) handlePushActionForIdentifier:(NSString *)identifier withDetails:(NSDictionary *)details;
