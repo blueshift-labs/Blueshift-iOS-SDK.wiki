@@ -33,3 +33,10 @@ Override deep linking behavior while clicking on push notification(any custom ca
 If developer want deep linking for action button of any custom category need to implement following delegate in `AppDelegate`
 
     - (void) handlePushActionForIdentifier:(NSString *)identifier withDetails:(NSDictionary *)details;
+
+
+If developer want to get push notification data payload inside the view controller after deep linking, need to implement `BlueShiftPushParamDelegate` method inside your view controller
+
+    @interface YourViewController : UIViewController<BlueShiftPushParamDelegate>
+
+    - (void)handlePushDictionary:(NSDictionary *)pushDictionary;
