@@ -89,23 +89,23 @@ The `BlueShiftUserInfo` class helps sending the user related details to Blueshif
 
 ###Objective C###
     // sign in complete
-    [BlueShiftUserInfo sharedUserInfo] setEmail:@"Email ID here"];
-    [[BlueShiftUserInfo sharedUserInfo] setRetailerCustomerID:@"Customer ID here"];
+    [BlueShiftUserInfo sharedInstance] setEmail:@"Email ID here"];
+    [[BlueShiftUserInfo sharedInstance] setRetailerCustomerID:@"Customer ID here"];
     
     // add other user info initializations here.
     
     // It is important to save the instance of BlueShiftUserInfo after it has been updated  
-    [[BlueShiftUserInfo sharedUserInfo] save];
+    [[BlueShiftUserInfo sharedInstance] save];
 
 ###Swift###
     // sign in complete
-    BlueShiftUserInfo.shared().email = "Email ID here"
-    BlueShiftUserInfo.shared().retailerCustomerID = "Customer ID here"
+    BlueShiftUserInfo.sharedInstance().email = "Email ID here"
+    BlueShiftUserInfo.sharedInstance().retailerCustomerID = "Customer ID here"
 
     // add other user info initializations here.
 
     // It is important to save the instance of BlueShiftUserInfo after it has been updated 
-    BlueShiftUserInfo.shared().save()
+    BlueShiftUserInfo.sharedInstance().save()
 
 ##Permissions required##
 To receive silent push notifications your application needs to enable Remote Notifications in Xcode's Project Editor / Capabilities tab by switching Background Modes to ON and checking Remote Notifications.
