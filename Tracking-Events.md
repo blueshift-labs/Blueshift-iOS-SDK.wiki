@@ -348,15 +348,28 @@ If any additional parameters are to be sent along.
 
 The `trackPurchaseCancelForOrderID` tracks the cancellation event for an completed order.
 
+###Objective C###
+
     - (void)trackPurchaseCancelForOrderID:(NSString *)orderID canBatchThisEvent:(BOOL)isBatchEvent;
 
     [[BlueShift sharedInstance] trackPurchaseCancelForOrderID:orderID canBatchThisEvent:YES/NO];
 
+###Swift###
+
+    BlueShift.sharedInstance().trackPurchaseCancel(forOrderID: String!, canBatchThisEvent: Bool)
+    BlueShift.sharedInstance().trackPurchaseCancel(forOrderID: orderID, canBatchThisEvent: true/false)
+
 If any additional parameters are to be sent along.
 
+###Objective C###
     - (void)trackPurchaseCancelForOrderID:(NSString *)orderID andParameters:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
 
     [[BlueShift sharedInstance] trackPurchaseCancelForOrderID:orderID andParameters:parameters canBatchThisEvent:YES/NO];
+
+###Swift###
+    
+    BlueShift.sharedInstance().trackPurchaseCancel(forOrderID: String!, andParameters: [AnyHashable : Any]!, canBatchThisEvent: Bool)
+    BlueShift.sharedInstance().trackPurchaseCancel(forOrderID: orderID, andParameters: paramsDictionary, canBatchThisEvent: true/false)
 
 ## 9. Purchase return ##
 The `trackPurchaseReturnForOrderID` method tracks the purchase return. You may call this api once the purchase return Api call is complete.
