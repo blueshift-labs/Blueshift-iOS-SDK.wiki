@@ -132,20 +132,31 @@ If any additional parameters are to be sent along.
 
 The `trackAddToCartWithSKU` method can be used for tracking add to cart event. This can be called when the add to cart button is clicked. Or when the add to cart API call is complete.
 
+###Objective C###
     - (void)trackAddToCartWithSKU:(NSString *)sku andQuantity:(NSInteger)quantity canBatchThisEvent:(BOOL)isBatchEvent;
 
     [[BlueShift sharedInstance] trackAddToCartWithSKU:@"Product SKU here" andQuantity:quantity canBatchThisEvent:YES/NO];
 
+###Swift###
+    BlueShift.sharedInstance().trackAddToCart(withSKU: String!, andQuantity: Int, canBatchThisEvent: Bool)
+    BlueShift.sharedInstance().trackAddToCart(withSKU: "Product SKU here", andQuantity: quantity, canBatchThisEvent: false)
+
 If any additional parameters are to be sent along.
     
+###Objective C###
     - (void)trackAddToCartWithSKU:(NSString *)sku andQuantity:(NSInteger)quantity andParameters:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
 
     [[BlueShift sharedInstance] trackAddToCartWithSKU:@"Product SKU here" andQuantity:quantity andParameters:parametersDictionary canBatchThisEvent:YES/NO];
+
+###Swift###
+    BlueShift.sharedInstance().trackAddToCart(withSKU: String!, andQuantity: Int, andParameters: [AnyHashable : Any]!, canBatchThisEvent: Bool)
+    BlueShift.sharedInstance().trackAddToCart(withSKU: "Product SKU", andQuantity: quantity, andParameters: paramsDictionary, canBatchThisEvent: true)
 
 ## 6. Checkout Cart ##
 
 The `trackCheckOutCartWithProducts` method tracks the cart checkout event. The first argument to the method is array of products. This product model is included in the SDK. You may create instances and set the values in it using your product instance.
 
+###Objective C###
     - (void)trackCheckOutCartWithProducts:(NSArray *)products andRevenue:(float)revenue andDiscount:(float)discount andCoupon:(NSString *)coupon canBatchThisEvent:(BOOL)isBatchEvent;
 
     BlueShiftProduct *product1 = [[BlueShiftProduct alloc] init];
@@ -167,8 +178,30 @@ The `trackCheckOutCartWithProducts` method tracks the cart checkout event. The f
 
     [[BlueShift sharedInstance] trackCheckOutCartWithProducts:products andRevenue:revenue andDiscount:discount andCoupon:coupon canBatchThisEvent:YES/NO];
 
+###Swift###
+    BlueShift.sharedInstance().trackCheckOutCart(withProducts: [Any]!, andRevenue: Float, andDiscount: Float, andCoupon: String!, canBatchThisEvent: Bool)
+
+    let product1 = BlueShiftProduct()
+    product1.sku = "PRM123"
+    product1.price = 50
+    product1.quantity = 2
+        
+    let product2 = BlueShiftProduct()
+    product2.sku = "PRM123"
+    product2.price = 50
+    product2.quantity = 2
+        
+    let product3 = BlueShiftProduct()
+    product3.sku = "PRM123"
+    product3.price = 50
+    product3.quantity = 2
+    
+    let products = [product1, product2, product3]
+    BlueShift.sharedInstance().trackCheckOutCart(withProducts: products, andRevenue: revenue, andDiscount: discount, andCoupon: coupon, canBatchThisEvent: true/false)
+
 If any additional parameters are to be sent along.
 
+###Objective C###
     - (void)trackCheckOutCartWithProducts:(NSArray *)products andRevenue:(float)revenue andDiscount:(float)discount andCoupon:(NSString *)coupon andParameters:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
 
     BlueShiftProduct *product1 = [[BlueShiftProduct alloc] init];
@@ -190,10 +223,32 @@ If any additional parameters are to be sent along.
 
     [[BlueShift sharedInstance] trackCheckOutCartWithProducts:products andRevenue:revenue andDiscount:discount andCoupon:coupon andParameters:parametersDictionary canBatchThisEvent:YES/NO];
 
+###Swift###
+    
+    BlueShift.sharedInstance().trackCheckOutCart(withProducts: [Any]!, andRevenue: Float, andDiscount: Float, andCoupon: String!, andParameters: [AnyHashable : Any]!, canBatchThisEvent: Bool)
+
+    BlueShiftProduct *product1 = [[BlueShiftProduct alloc] init];
+    [product1 setSku:@"PROM001"];
+    [product1 setPrice:100];
+    [product1 setQuantity:1];
+
+    BlueShiftProduct *product2 = [[BlueShiftProduct alloc] init];
+    [product2 setSku:@"SERSGQ002"];
+    [product2 setPrice:10];
+    [product2 setQuantity:2];
+
+    BlueShiftProduct *product3 = [[BlueShiftProduct alloc] init];
+    [product3 setSku:@"FERW006"];
+    [product3 setPrice:105];
+    [product3 setQuantity:1];
+    
+    products = @[product1, product2, product3];    
+
+    BlueShift.sharedInstance().trackCheckOutCart(withProducts: products, andRevenue: revenue, andDiscount: discount, andCoupon: coupon, andParameters: paramsDictionary, canBatchThisEvent: true/false)
+
 ## 7. Products purchase ##
 
 The `trackProductsPurchased` allows the developer to track a completed product purchase.
-
 
 
     - (void)trackProductsPurchased:(NSArray *)products withOrderID:(NSString *)orderID andRevenue:(float)revenue andShippingCost:(float)shippingCost andDiscount:(float)discount andCoupon:(NSString *)coupon canBatchThisEvent:(BOOL)isBatchEvent;
