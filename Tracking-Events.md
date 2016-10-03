@@ -250,7 +250,8 @@ If any additional parameters are to be sent along.
 
 The `trackProductsPurchased` allows the developer to track a completed product purchase.
 
-
+###Objective C###
+  
     - (void)trackProductsPurchased:(NSArray *)products withOrderID:(NSString *)orderID andRevenue:(float)revenue andShippingCost:(float)shippingCost andDiscount:(float)discount andCoupon:(NSString *)coupon canBatchThisEvent:(BOOL)isBatchEvent;
 
     BlueShiftProduct *product1 = [[BlueShiftProduct alloc] init];
@@ -272,8 +273,32 @@ The `trackProductsPurchased` allows the developer to track a completed product p
 
     [[BlueShift sharedInstance] trackProductsPurchased:products withOrderID:orderID andRevenue:revenue andShippingCost:shippingCost andDiscount:discount andCoupon:coupon canBatchThisEvent:YES/NO];
 
+###Swift###
+
+    BlueShift.sharedInstance().trackProductsPurchased([Any]!, withOrderID: String!, andRevenue: Float, andShippingCost: Float, andDiscount: Float, andCoupon: String!, canBatchThisEvent: Bool)
+
+    BlueShiftProduct *product1 = [[BlueShiftProduct alloc] init];
+    [product1 setSku:@"PROM001"];
+    [product1 setPrice:100];
+    [product1 setQuantity:1];
+
+    BlueShiftProduct *product2 = [[BlueShiftProduct alloc] init];
+    [product2 setSku:@"SERSGQ002"];
+    [product2 setPrice:10];
+    [product2 setQuantity:2];
+
+    BlueShiftProduct *product3 = [[BlueShiftProduct alloc] init];
+    [product3 setSku:@"FERW006"];
+    [product3 setPrice:105];
+    [product3 setQuantity:1];
+    
+    products = @[product1, product2, product3];  
+
+    BlueShift.sharedInstance().trackProductsPurchased(products, withOrderID: orderID, andRevenue: revenue, andShippingCost: shippingCost, andDiscount: discount, andCoupon: coupon, canBatchThisEvent: true/false)
 
 If any additional parameters are to be sent along.
+
+###Objective C###
 
     - (void)trackProductsPurchased:(NSArray *)products withOrderID:(NSString *)orderID andRevenue:(float)revenue andShippingCost:(float)shippingCost andDiscount:(float)discount andCoupon:(NSString *)coupon andParameters:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
 
@@ -295,6 +320,29 @@ If any additional parameters are to be sent along.
     products = @[product1, product2, product3];
 
     [[BlueShift sharedInstance] trackProductsPurchased:products withOrderID:orderID andRevenue:revenue andShippingCost:shippingCost andDiscount:discount andCoupon:coupon andParameters:parameters canBatchThisEvent:YES/NO];
+
+###Swift###
+    
+    BlueShift.sharedInstance().trackProductsPurchased([Any]!, withOrderID: String!, andRevenue: Float, andShippingCost: Float, andDiscount: Float, andCoupon: String!, andParameters: [AnyHashable : Any]!, canBatchThisEvent: Bool)
+
+    BlueShiftProduct *product1 = [[BlueShiftProduct alloc] init];
+    [product1 setSku:@"PROM001"];
+    [product1 setPrice:100];
+    [product1 setQuantity:1];
+
+    BlueShiftProduct *product2 = [[BlueShiftProduct alloc] init];
+    [product2 setSku:@"SERSGQ002"];
+    [product2 setPrice:10];
+    [product2 setQuantity:2];
+
+    BlueShiftProduct *product3 = [[BlueShiftProduct alloc] init];
+    [product3 setSku:@"FERW006"];
+    [product3 setPrice:105];
+    [product3 setQuantity:1];
+    
+    products = @[product1, product2, product3]; 
+    
+    BlueShift.sharedInstance().trackProductsPurchased(products, withOrderID: orderID, andRevenue: revenue, andShippingCost: shippingCost, andDiscount: discount, andCoupon: coupon, andParameters: paramsDictionary, canBatchThisEvent: true/false)
 
 ## 8. Purchase cancel ##
 
