@@ -38,8 +38,7 @@ with parameters:
     BlueShift.sharedInstance().trackEvent(forEventName: String!, andParameters: [AnyHashable : Any]!, canBatchThisEvent: Bool)
 
     let dictionary = ["name": "shahas", "profession":"paleontologist"]
-
-        BlueShift.sharedInstance().trackEvent(forEventName: "test", andParameters: dictionary, canBatchThisEvent: false)
+    BlueShift.sharedInstance().trackEvent(forEventName: "test", andParameters: dictionary, canBatchThisEvent: false)
     
 ## 2. Identify ##
 
@@ -83,6 +82,7 @@ The `identifyUser` event is used for identifying the end-user logged into the ap
 
 You may call the `trackScreenViewedForViewController` method to send page_load(screen tracking) event. 
 
+###Objective C###
     - (void)trackScreenViewedForViewController:(UIViewController *)viewController canBatchThisEvent:(BOOL)isBatchEvent;
 
     [[BlueShift sharedInstance] trackScreenViewedForViewController:self canBatchThisEvent:YES];
@@ -92,20 +92,41 @@ You may call the `trackScreenViewedForViewController` method to send page_load(s
 
     [[BlueShift sharedInstance] trackScreenViewedForViewController:self withParameters:parametersDictionary canBatchThisEvent:YES];
 
+###Swift###
+
+    BlueShift.sharedInstance().trackScreenViewed(for: UIViewController!, canBatchThisEvent: Bool)
+    BlueShift.sharedInstance().trackScreenViewed(for: self, canBatchThisEvent: true)
+
+    BlueShift.sharedInstance().trackScreenViewed(for: UIViewController!, withParameters: [AnyHashable : Any]!, canBatchThisEvent: Bool)
+    BlueShift.sharedInstance().trackScreenViewed(for: self, withParameters: paramsDictionarh, canBatchThisEvent: true)
+    
+
 ## 4. Product View ##
 
 The `trackProductViewedWithSKU` method can be used to track views of a particular product. It also takes the common attributes like sku and category id. Developer is also allowed to pass additional parameters as `NSDictionary`.
 
+###Objective C###
     - (void)trackProductViewedWithSKU:(NSString *)sku andCategoryID:(NSInteger)categoryID canBatchThisEvent:(BOOL)isBatchEvent;
 
     [[BlueShift sharedInstance] trackProductViewedWithSKU:@"Product SKU here" andCategoryID:@"Category ID here" canBatchThisEvent:YES/NO];
 
+###Swift###
+    BlueShift.sharedInstance().trackProductViewed(withSKU: String!, andCategoryID: Int, canBatchThisEvent: Bool)
+    
+    BlueShift.sharedInstance().trackProductViewed(withSKU: "Product SKU here", andCategoryID: CategoryID, canBatchThisEvent: true/false)
+
 
 If any additional parameters are to be sent along.
 
+###Objective C###
     - (void)trackProductViewedWithSKU:(NSString *)sku andCategoryID:(NSInteger)categoryID withParameter:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
 
     [[BlueShift sharedInstance] trackProductViewedWithSKU:@"Product SKU here" andCategoryID:@"Category ID here" withParameter:parametersDictionary canBatchThisEvent:YES/NO];
+
+###Swift###
+
+    BlueShift.sharedInstance().trackProductViewed(withSKU: String!, andCategoryID: Int, withParameter: [AnyHashable : Any]!, canBatchThisEvent: Bool)
+    BlueShift.sharedInstance().trackProductViewed(withSKU: "Product SKU here", andCategoryID: 1234, withParameter: paramsDictionary, canBatchThisEvent: false)
 
 ## 5. Add to Cart ##
 
