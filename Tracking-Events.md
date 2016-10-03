@@ -11,13 +11,20 @@ Your application can also send custom JSON to Blueshift
 The `trackEventForEventName` method helps the developer to track custom events created by them with custom attributes.
 
 without parameters:  
+###Objective c###
 
     - (void)trackEventForEventName:(NSString *)eventName canBatchThisEvent:(BOOL)isBatchEvent;
 
     [[BlueShift sharedInstance] trackEventForEventName:@"your_custom_event_name" canBatchThisEvent:YES];
 
+###Swift###
+    
+    BlueShift.sharedInstance().trackEvent(forEventName: String, canBatchThisEvent: Bool)
+    BlueShift.sharedInstance().trackEvent(forEventName: "testing swift", canBatchThisEvent: false)
+
 with parameters:  
 
+###Objective C###
     - (void)trackEventForEventName:(NSString *)eventName andParameters:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
 
     NSDictionary *params = @{
@@ -26,9 +33,19 @@ with parameters:
                             }
     [[BlueShift sharedInstance] trackEventForEventName:@"your_custom_event_name" andParameters:params canBatchThisEvent:NO];
 
+###Swift###
+
+    BlueShift.sharedInstance().trackEvent(forEventName: String!, andParameters: [AnyHashable : Any]!, canBatchThisEvent: Bool)
+
+    let dictionary = ["name": "shahas", "profession":"paleontologist"]
+
+        BlueShift.sharedInstance().trackEvent(forEventName: "test", andParameters: dictionary, canBatchThisEvent: false)
+    
 ## 2. Identify ##
 
 The `identifyUser` event is used for identifying the end-user logged into the app. The primary identifier used to identify a user is device id(recommended to IDFV). The device id is set during the SDK initialization and is automatically sent to Blueshift. In addition to sending the device id, we recommend that you set the email and customer id where ever available. This would ensure that we a user resets the device id, we can still attribute events and generate recommendations. 
+
+###Objective C###
 
     - (void)identifyUserWithDetails:(NSDictionary *)details canBatchThisEvent:(BOOL)isBatchEvent;
 
@@ -50,6 +67,16 @@ The `identifyUser` event is used for identifying the end-user logged into the ap
 
     [[BlueShift sharedInstance] identifyUserWithEmail:@"Your Email ID here" andDetails:details canBatchThisEvent:YES];
 
+###Swift###
+
+    BlueShift.sharedInstance().identifyUser(withDetails: [AnyHashable : Any]!, canBatchThisEvent: Bool)
+
+    let dictionary = ["name": "shahas", "profession":"paleontologist"]
+    BlueShift.sharedInstance().identifyUser(withDetails:dictionary, canBatchThisEvent: false)
+
+    BlueShift.sharedInstance().identifyUser(withEmail: String!, andDetails: [AnyHashable : Any]!, canBatchThisEvent: Bool)
+    
+    BlueShift.sharedInstance().identifyUser(withEmail: "Your Email Id here", andDetails: dictionary, canBatchThisEvent: false)
 
 
 ## 3. Screen View ##
