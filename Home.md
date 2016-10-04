@@ -50,10 +50,9 @@ Copy and paste the following lines into the Xcode window:
       pod 'BlueShift-iOS-SDK', :git=> 'https://github.com/blueshift-labs/Blueshift-iOS-SDK'
     end
 
-If you are using Swift, be sure to add `use_frameworks!` and set your target to iOS 8+:
+If you are using Swift, create bridge-header for your app and import following header
 
-    platform :ios, '8.0'  
-    use_frameworks!  
+    #import <BlueShift-iOS-SDK/BlueShift.h> 
 
 If you are integrating attachment media type push notification with Notification Service Extension (for iOS 10 and above) add following lines too
 
