@@ -64,21 +64,24 @@ The lazy option is:
       <true/>
     </dict>
 
-10. Next step is need to install BlueShift-iOS-SDK pod app extension for notification service extension
 
-     target 'APP EXTENSION TARGET NAME' do
+Next step is need to install BlueShift-iOS-SDK pod app extension for notification service extension
+
+    target 'APP EXTENSION TARGET NAME' do
       pod 'BlueShift-iOS-SDK/AppExtension', :git=> 'https://github.com/blueshift-labs/Blueshift-iOS-SDK'
     end
 
     $ pod install
 
-it will add additional file required for app extension
+it will add additional pod files required for app extension
 
-10. open PushNotificationSevice.h and import header
+###Objective C###
 
-    `#import <BlueShift-iOS-SDK/BlueShiftPushNotification.h>`
+1. open NotificationSevice.h and import header
 
-11. Call this method for downloading and showing attachment in push notfication  `- (NSArray *)integratePushNotificationWithMediaAttachementsForRequest:(UNNotificationRequest *)request;`
+    `#import <BlueShift-iOS-SDK/BlueShiftAppExtension.h>`
+
+2. Call this method for downloading and showing attachment in push notfication  `- (NSArray *)integratePushNotificationWithMediaAttachementsForRequest:(UNNotificationRequest *)request;`
 
 inside PushNotificationService.m `- (void)didReceiveNotificationRequest:(UNNotificationRequest *)request withContentHandler:(void (^)(UNNotificationContent * _Nonnull))contentHandler {`
 
@@ -92,4 +95,13 @@ inside PushNotificationService.m `- (void)didReceiveNotificationRequest:(UNNotif
     
        self.contentHandler(self.bestAttemptContent);
     }
+    
+###Swift###
+
+1. Create bridge-header file for notification service extension and import
+    #import <BlueShift-iOS-SDK/BlueShiftAppExtension.h>
+
+2. Open NotificationService.swift , call this method for downloading and showing attachment in push notfication
+    integratePushNotificationWithMediaAttachements(for: UNNotificationRequest)
+
     
