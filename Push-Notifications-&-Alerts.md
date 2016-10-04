@@ -100,10 +100,10 @@ inside PushNotificationService.m `- (void)didReceiveNotificationRequest:(UNNotif
 
 1. Create bridge-header file for notification service extension and import
 
-    #import <BlueShift-iOS-SDK/BlueShiftAppExtension.h>
+    `#import <BlueShift-iOS-SDK/BlueShiftAppExtension.h>`
 
 2. Open NotificationService.swift , call this method for downloading and showing attachment in push notification
-    
-    integratePushNotificationWithMediaAttachements(for: UNNotificationRequest)
+
+    `integratePushNotificationWithMediaAttachements(for: UNNotificationRequest)`
 
     
