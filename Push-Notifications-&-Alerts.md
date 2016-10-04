@@ -64,6 +64,16 @@ The lazy option is:
       <true/>
     </dict>
 
+10. Next step is need to install BlueShift-iOS-SDK pod app extension for notification service extension
+
+     target 'APP EXTENSION TARGET NAME' do
+      pod 'BlueShift-iOS-SDK/AppExtension', :git=> 'https://github.com/blueshift-labs/Blueshift-iOS-SDK'
+    end
+
+    $ pod install
+
+it will add additional file required for app extension
+
 10. open PushNotificationSevice.h and import header
 
     `#import <BlueShift-iOS-SDK/BlueShiftPushNotification.h>`
