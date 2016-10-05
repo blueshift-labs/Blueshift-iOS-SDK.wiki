@@ -83,7 +83,7 @@ it will add additional pod files required for app extension
 
 2. Call this method for downloading and showing attachment in push notfication  `- (NSArray *)integratePushNotificationWithMediaAttachementsForRequest:(UNNotificationRequest *)request;`
 
-inside PushNotificationService.m `- (void)didReceiveNotificationRequest:(UNNotificationRequest *)request withContentHandler:(void (^)(UNNotificationContent * _Nonnull))contentHandler {`
+inside NotificationService.m `- (void)didReceiveNotificationRequest:(UNNotificationRequest *)request withContentHandler:(void (^)(UNNotificationContent * _Nonnull))contentHandler {`
 
      - (void)didReceiveNotificationRequest:(UNNotificationRequest *)request withContentHandler:(void (^)(UNNotificationContent * _Nonnull))contentHandler {
 
@@ -96,6 +96,14 @@ inside PushNotificationService.m `- (void)didReceiveNotificationRequest:(UNNotif
        self.contentHandler(self.bestAttemptContent);
     }
     
+
+    - (void)serviceExtensionTimeWillExpire {
+    // Called just before the extension will be terminated by the system.
+    // Use this as an opportunity to deliver your "best attempt" at modified content, otherwise the original push payload will be used.
+    self.bestAttemptContent.attachments = [BlueShiftPushNotification sharedInstance].attachments;
+    self.contentHandler(self.bestAttemptContent);
+}
+
 ###Swift###
 
 1. Create bridge-header file for notification service extension and import
@@ -105,5 +113,27 @@ inside PushNotificationService.m `- (void)didReceiveNotificationRequest:(UNNotif
 2. Open NotificationService.swift , call this method for downloading and showing attachment in push notification
 
     `integratePushNotificationWithMediaAttachements(for: UNNotificationRequest)`
+Inside NotificationService.swift `override func didReceive(_ request: UNNotificationRequest, withContentHandler contentHandler: @escaping (UNNotificationContent) -> Void) {`
 
+    override func didReceive(_ request: UNNotificationRequest, withContentHandler contentHandler: @escaping (UNNotificationContent) -> Void) {
+        self.contentHandler = contentHandler
+        bestAttemptContent = (request.content.mutableCopy() as? UNMutableNotificationContent)
+        
+        if let bestAttemptContent = bestAttemptContent {
+            // Modify the notification content here...
+            bestAttemptContent.attachments = BlueShiftPushNotification.sharedInstance().integratePushNotificationWithMediaAttachements(for: request) as! [UNNotificationAttachment]
+            
+            contentHandler(bestAttemptContent)
+        }
+    }
+
+
+    override func serviceExtensionTimeWillExpire() {
+        // Called just before the extension will be terminated by the system.
+        // Use this as an opportunity to deliver your "best attempt" at modified content, otherwise the original push payload will be used.
+        bestAttemptContent?.attachments = BlueShiftPushNotification.sharedInstance().attachments
+        if let contentHandler = contentHandler, let bestAttemptContent =  bestAttemptContent {
+            contentHandler(bestAttemptContent)
+        }
+    }
     
