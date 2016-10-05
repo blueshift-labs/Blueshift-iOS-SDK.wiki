@@ -95,14 +95,13 @@ inside NotificationService.m `- (void)didReceiveNotificationRequest:(UNNotificat
     
        self.contentHandler(self.bestAttemptContent);
     }
-    
 
     - (void)serviceExtensionTimeWillExpire {
-    // Called just before the extension will be terminated by the system.
-    // Use this as an opportunity to deliver your "best attempt" at modified content, otherwise the original push payload will be used.
-    self.bestAttemptContent.attachments = [BlueShiftPushNotification sharedInstance].attachments;
-    self.contentHandler(self.bestAttemptContent);
-}
+        // Called just before the extension will be terminated by the system.
+        // Use this as an opportunity to deliver your "best attempt" at modified content, otherwise the original push payload will be used.
+        self.bestAttemptContent.attachments = [BlueShiftPushNotification sharedInstance].attachments;
+        self.contentHandler(self.bestAttemptContent);
+    }
 
 ###Swift###
 
@@ -111,11 +110,11 @@ inside NotificationService.m `- (void)didReceiveNotificationRequest:(UNNotificat
     `#import <BlueShift-iOS-SDK/BlueShiftAppExtension.h>`
 
 2. Open NotificationService.swift , call this method for downloading and showing attachment in push notification
-
     `integratePushNotificationWithMediaAttachements(for: UNNotificationRequest)`
+
 Inside NotificationService.swift `override func didReceive(_ request: UNNotificationRequest, withContentHandler contentHandler: @escaping (UNNotificationContent) -> Void) {`
 
-    override func didReceive(_ request: UNNotificationRequest, withContentHandler contentHandler: @escaping (UNNotificationContent) -> Void) {
+     override func didReceive(_ request: UNNotificationRequest, withContentHandler contentHandler: @escaping (UNNotificationContent) -> Void) {
         self.contentHandler = contentHandler
         bestAttemptContent = (request.content.mutableCopy() as? UNMutableNotificationContent)
         
@@ -125,15 +124,15 @@ Inside NotificationService.swift `override func didReceive(_ request: UNNotifica
             
             contentHandler(bestAttemptContent)
         }
-    }
+     }
 
 
-    override func serviceExtensionTimeWillExpire() {
+     override func serviceExtensionTimeWillExpire() {
         // Called just before the extension will be terminated by the system.
         // Use this as an opportunity to deliver your "best attempt" at modified content, otherwise the original push payload will be used.
         bestAttemptContent?.attachments = BlueShiftPushNotification.sharedInstance().attachments
         if let contentHandler = contentHandler, let bestAttemptContent =  bestAttemptContent {
             contentHandler(bestAttemptContent)
         }
-    }
+     }
     
