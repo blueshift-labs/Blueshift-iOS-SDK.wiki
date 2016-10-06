@@ -138,7 +138,7 @@ Inside NotificationService.swift `override func didReceive(_ request: UNNotifica
     
 ##Carousel Push Notification (iOS 10 and above)##
 iOS 10 has introduced customized push notification too by Notification content extension (app extension).
-Developer need to add extension like did in Notification service extension
+Developer need to add extension like did in Notification service extension for configuring carousel push notification , SDK support animated and non animated push notification with carousel themes, carousel type and theme can be set inside push notification payload.
 
 ###Set up Notification Content Extension###
 1. In Xcode 8 and above File -> New -> Target
@@ -209,7 +209,7 @@ a sample one below
         <string>com.apple.usernotifications.content-extension</string>
     </dict>
 
-Next step is need to install BlueShift-iOS-SDK pod app extension for notification service extension
+Next step is need to install BlueShift-iOS-SDK pod app extension for notification content extension
 
     target 'APP EXTENSION TARGET NAME' do
       pod 'BlueShift-iOS-SDK/AppExtension', :git=> 'https://github.com/blueshift-labs/Blueshift-iOS-SDK'
