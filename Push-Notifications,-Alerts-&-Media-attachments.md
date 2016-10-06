@@ -209,6 +209,16 @@ a sample one below
         <string>com.apple.usernotifications.content-extension</string>
     </dict>
 
+Next step is need to install BlueShift-iOS-SDK pod app extension for notification service extension
+
+    target 'APP EXTENSION TARGET NAME' do
+      pod 'BlueShift-iOS-SDK/AppExtension', :git=> 'https://github.com/blueshift-labs/Blueshift-iOS-SDK'
+    end
+
+    $ pod install
+
+it will add additional pod files required for app extension
+
 ###Objective C###
 Open MainInterface.storyboard and remove 'Hello World' UILabel  
 Open NotificationViewController.h and import header `#import <BlueShift-iOS-SDK/BlueShiftAppExtension.h>`  
@@ -275,7 +285,6 @@ file will look like this
     }
     
     func didReceive(_ notification: UNNotification) {
-        //self.label?.text = notification.request.content.body
         showCarousel(forNotfication: notification)
     }
     
