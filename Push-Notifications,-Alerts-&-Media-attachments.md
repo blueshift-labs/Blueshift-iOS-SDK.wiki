@@ -253,3 +253,36 @@ the file look like
 
     @end
 
+###Swift###
+Create bridge-header file for notification content extension and import
+
+    `#import <BlueShift-iOS-SDK/BlueShiftAppExtension.h>`
+
+Open MainInterface.storyboard and remove 'Hello World' UILabel  
+Open NotificationViewController.swift and inherit `NotificationViewController` from `BlueShiftCarousalViewController` instead of `UIViewController`  
+
+file will look like this
+
+    class NotificationViewController: BlueShiftCarousalViewController, UNNotificationContentExtension {
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        // Do any required interface initialization here.
+    }
+    
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+    }
+    
+    func didReceive(_ notification: UNNotification) {
+        //self.label?.text = notification.request.content.body
+        showCarousel(forNotfication: notification)
+    }
+    
+    func didReceive(_ response: UNNotificationResponse, completionHandler completion: @escaping (UNNotificationContentExtensionResponseOption) -> Void) {
+        setCarouselActionsFor(response) { (option) in
+            completion(option)
+        }
+    }
+
+    }
