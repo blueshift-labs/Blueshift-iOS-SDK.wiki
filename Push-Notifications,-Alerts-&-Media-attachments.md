@@ -136,3 +136,120 @@ Inside NotificationService.swift `override func didReceive(_ request: UNNotifica
         }
      }
     
+##Carousel Push Notification (iOS 10 and above)##
+iOS 10 has introduced customized push notification too by Notification content extension (app extension).
+Developer need to add extension like did in Notification service extension
+
+###Set up Notification Content Extension###
+1. In Xcode 8 and above File -> New -> Target
+2. Select Notification Content Extension , press Next
+3. Fill the details in the pop up and press Finish.(Pop up ask you to add new schema, do it)
+4. It will create new group with the name you given. can see in directory panel in x code.
+5. Select the newly created target from the project target list
+6. You need to configure new bundle id and provisioning profiles for app extension in Apple developer portal.
+7. Fill the details in General Tab inside app extension target.
+8. Expand newly created group in left panel, it may contain NotificationViewController.h, NotificationViewController.m, MainInterface.storyboard and Info.plist files
+9. open Info.plist file and add Application Transport Security
+
+For example, you can add a specific domain like:  
+
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSExceptionDomains</key>
+        <dict>
+          <key>yourserver.com</key>
+          <dict>
+             <!--Include to allow subdomains-->
+             <key>NSIncludesSubdomains</key>
+             <true/>
+             <!--Include to allow HTTP requests-->
+             <key>NSTemporaryExceptionAllowsInsecureHTTPLoads</key>
+             <true/>
+             <!--Include to specify minimum TLS version-->
+             <key>NSTemporaryExceptionMinimumTLSVersion</key>
+             <string>TLSv1.1</string>
+         </dict>
+       </dict>
+    </dict>
+
+The lazy option is: 
+
+    <key>NSAppTransportSecurity</key>
+    <dict>
+      <!--Include to allow all connections (DANGER)-->
+      <key>NSAllowsArbitraryLoads</key>
+      <true/>
+    </dict>
+
+add NSExtensionAttributes inside NSExtension
+
+UNNotificationExtensionCategory with array items `carousel_animation` and `carousel`
+
+UNNotificationExtensionInitialContentSizeRatio with value 0.7
+
+a sample one below
+
+    <key>NSExtension</key>
+    <dict>
+        <key>NSExtensionAttributes</key>
+        <dict>
+            <key>UNNotificationExtensionCategory</key>
+            <array>
+                <string>carousel_animation</string>
+                <string>carousel</string>
+            </array>
+            <key>UNNotificationExtensionDefaultContentHidden</key>
+            <false/>
+            <key>UNNotificationExtensionInitialContentSizeRatio</key>
+            <real>0.7</real>
+        </dict>
+        <key>NSExtensionMainStoryboard</key>
+        <string>MainInterface</string>
+        <key>NSExtensionPointIdentifier</key>
+        <string>com.apple.usernotifications.content-extension</string>
+    </dict>
+
+###Objective C###
+Open MainInterface.storyboard and remove 'Hello World' UILabel  
+Open NotificationViewController.h and import header `#import <BlueShift-iOS-SDK/BlueShiftAppExtension.h>`  
+and inherit `NotificationViewController` from `BlueShiftCarousalViewController` instead of `UIViewController`  
+call `- (void)showCarouselForNotfication:(UNNotification *)notification` inside `- (void)didReceiveNotification:(UNNotification *)notification` in `NotificationViewController.m`
+
+    - (void)didReceiveNotification:(UNNotification *)notification {
+        [self showCarouselForNotfication:notification];
+    }
+
+call `- (void)setCarouselActionsForResponse:(UNNotificationResponse *)response completionHandler:(void (^)(UNNotificationContentExtensionResponseOption))completion` inside `[self setCarouselActionsForResponse:response completionHandler:^(UNNotificationContentExtensionResponseOption option) {
+        completion(option);
+    }];`
+
+    - (void)didReceiveNotificationResponse:(UNNotificationResponse *)response completionHandler:(void (^)(UNNotificationContentExtensionResponseOption))completion {
+        [self setCarouselActionsForResponse:response completionHandler:^(UNNotificationContentExtensionResponseOption option) {
+        completion(option);
+        }];
+    }
+the file look like
+
+    @implementation NotificationViewController
+
+    - (void)viewDidLoad {
+        [super viewDidLoad];
+        // Do any required interface initialization here.
+    }
+
+    - (void)viewDidAppear:(BOOL)animated {
+        [super viewDidAppear:animated];
+    }
+
+    - (void)didReceiveNotification:(UNNotification *)notification {
+        [self showCarouselForNotfication:notification];
+    }
+
+    - (void)didReceiveNotificationResponse:(UNNotificationResponse *)response completionHandler:(void (^)(UNNotificationContentExtensionResponseOption))completion {
+        [self setCarouselActionsForResponse:response completionHandler:^(UNNotificationContentExtensionResponseOption option) {
+        completion(option);
+        }];
+    }
+
+    @end
+
