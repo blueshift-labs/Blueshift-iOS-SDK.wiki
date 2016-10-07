@@ -47,7 +47,7 @@ Copy and paste the following lines into the Xcode window:
     platform :ios, '7.0'
 
     target 'APP NAME TARGET' do
-      pod 'BlueShift-iOS-SDK', :git=> 'https://github.com/blueshift-labs/Blueshift-iOS-SDK'
+      pod 'BlueShift-iOS-SDK'
     end
 
 If you are using Swift, create bridge-header for your app and import following header
@@ -57,7 +57,7 @@ If you are using Swift, create bridge-header for your app and import following h
 If you are integrating attachment media type push notification with Notification Service Extension (for iOS 10 and above) add following lines too
 
     target 'APP EXTENSION TARGET NAME' do
-      pod 'BlueShift-iOS-SDK/AppExtension', :git=> 'https://github.com/blueshift-labs/Blueshift-iOS-SDK'
+      pod 'BlueShift-iOS-SDK/AppExtension'
     end
 
 ### Step 3: Install Dependencies ###
