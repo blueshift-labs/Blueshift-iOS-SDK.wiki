@@ -84,6 +84,116 @@ Below is an example for a url scheme which enables deeplinking through two view 
 
     blueshiftdemoapp://com.blueshift.demoapp/viewcontroller1/viewcontroller2
 
+###Auto Integration###
+Call `+ (void) autoIntegration` after calling `+ (void) initWithConfiguration:(BlueShiftConfig *)config` for making things simpler, it will set `[UIApplication sharedApplication].delegate` to Instance of `BlueShiftAppDelegate` and it will handle all appDelegate methods, developer need not implement any thing.
+But if your application try to accesss [UIApplication sharedApplication].delegate it will retrun BlueShiftAppDelegate instead of appDelegate if it cause any trouble for you go with manual integration.
+
+###Objective C###
+    - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+     // Override point for customization after application launch.
+    
+     // Obtain an instance of BlueShiftConfig ...
+     BlueShiftConfig *config = [BlueShiftConfig config];
+    
+     // Set the api Key for the config ...
+     [config setApiKey:@"Your API Key here"];
+    
+     // Set the applications launch Options for SDK to track ...
+     [config setApplicationLaunchOptions:launchOptions];
+
+     // Set the Three Predefined DeepLinking URL's ...
+     [config setProductPageURL:[NSURL URLWithString:@"Product page URL here"]];
+     [config setCartPageURL:[NSURL URLWithString:@"Cart page URL here"]];
+     [config setOfferPageURL:[NSURL URLWithString:@"Offer page URL here"]];
+
+     // Set Batch upload interval period in seconds
+     [[BlueShiftBatchUploadConfig sharedInstance] setBatchUploadTimer:60.0];
+    
+     // Initialize the configuration ...
+     [BlueShift initWithConfiguration:config];
+     
+     // Auto Integration
+     [BlueShift autoIntegration];
+
+     return YES;
+    }
+
+###Swift###
+
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
+        // Override point for customization after application launch.
+        
+        // Obtain an instance of BlueShiftConfig ...
+        let config: BlueShiftConfig = BlueShiftConfig()
+        
+        // Set the api Key for the config ...
+        config.apiKey = "Your API Key here"
+
+        // Set the applications launch Options for SDK to track ...
+        config.applicationLaunchOptions = launchOptions
+
+        // Set the Three Predefined DeepLinking URL's ...
+        config.productPageURL = NSURL.init(string: "Product page URL here") as URL!
+        config.cartPageURL = NSURL.init(string: "Cart page URL here") as URL!
+        config.offerPageURL = NSURL.init(string: "Offer page URL here") as URL!
+        
+        // Set Batch upload interval period in seconds
+        BlueShiftBatchUploadConfig.sharedInstance().batchUploadTimer = 90;
+        
+        // Initialize the configuration ...
+        BlueShift.initWithConfiguration(config)
+        
+        // Auto Integration
+        BlueShift.autoIntegration()
+
+        return true
+    }
+
+###Manual Integration###
+Need to configure Push notification and background event batch upload 
+
+###Objective C###
+
+    - (void)application:(UIApplication *)application didRegisterForRemoteNotificationsWithDeviceToken:(nonnull NSData *)deviceToken {
+        [[BlueShift sharedInstance].appDelegate registerForRemoteNotification:deviceToken];
+    }
+
+    - (void)application:(UIApplication*)application didFailToRegisterForRemoteNotificationsWithError:(NSError*)error {
+        [[BlueShift sharedInstance].appDelegate failedToRegisterForRemoteNotificationWithError:error];
+    }
+
+    - (void)application:(UIApplication *)application didReceiveRemoteNotification:(NSDictionary *)userInfo fetchCompletionHandler:(void (^)(UIBackgroundFetchResult result))handler {
+        [[BlueShift sharedInstance].appDelegate handleRemoteNotification:userInfo forApplication:application fetchCompletionHandler:handler];
+    }
+
+    - (void)application:(UIApplication *)application didReceiveRemoteNotification:(nonnull NSDictionary *)userInfo {
+        [[BlueShift sharedInstance].appDelegate application:application handleRemoteNotification:userInfo];
+    }
+
+    - (void)application:(UIApplication *)application didReceiveLocalNotification:(nonnull UILocalNotification *)notification {
+        [[BlueShift sharedInstance].appDelegate application:application handleLocalNotification:notification];
+    }
+
+    - (void)application:(UIApplication *) application handleActionWithIdentifier: (NSString *) identifier forRemoteNotification: (NSDictionary *) notification
+  completionHandler: (void (^)()) completionHandler {
+        [[BlueShift sharedInstance].appDelegate handleActionWithIdentifier:identifier forRemoteNotification:notification completionHandler:completionHandler];
+    }
+
+    - (void)applicationDidEnterBackground:(UIApplication *)application {
+        // Use this method to release shared resources, save user data, invalidate timers, and store enough application state information to restore your application to its current state in case it is terminated later.
+        // If your application supports background execution, this method is called instead of applicationWillTerminate: when the user quits.
+        [[BlueShift sharedInstance].appDelegate appDidEnterBackground:application];
+    }
+ 
+    - (void)applicationDidBecomeActive:(UIApplication *)application {
+        // Restart any tasks that were paused (or not yet started) while the application was inactive. If the application was previously in the background, optionally refresh the user interface.
+        [[BlueShift sharedInstance].appDelegate appDidBecomeActive:application];
+    }
+
+###Swift###
+
+
+
 ##Setting user info##
 The `BlueShiftUserInfo` class helps sending the user related details to Blueshift. If the values are set after sign in, they will be used for building the events params for all events going forward. Here is an example of setting customer id and email after user sign in.
 
