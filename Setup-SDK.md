@@ -85,8 +85,8 @@ Below is an example for a url scheme which enables deeplinking through two view 
     blueshiftdemoapp://com.blueshift.demoapp/viewcontroller1/viewcontroller2
 
 ###Auto Integration###
-Call `+ (void) autoIntegration` after calling `+ (void) initWithConfiguration:(BlueShiftConfig *)config` for making things simpler, it will set `[UIApplication sharedApplication].delegate` to Instance of `BlueShiftAppDelegate` and it will handle all appDelegate methods, developer need not implement any thing.
-But if your application try to accesss [UIApplication sharedApplication].delegate it will retrun BlueShiftAppDelegate instead of appDelegate if it cause any trouble for you go with manual integration.
+Call `+ (void) autoIntegration` after calling `+ (void) initWithConfiguration:(BlueShiftConfig *)config` for making things simpler, it will set `[UIApplication sharedApplication].delegate` to Instance of `BlueShiftAppDelegate` and it will handle all appDelegate methods, developer need not implement any `appDelegate` mehtods.  
+But if application try to accesss `[UIApplication sharedApplication].delegate` it will retrun `BlueShiftAppDelegate` instead of `appDelegate` if it cause any trouble go with manual integration.
 
 ###Objective C###
     - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
@@ -174,8 +174,7 @@ Need to configure Push notification and background event batch upload
         [[BlueShift sharedInstance].appDelegate application:application handleLocalNotification:notification];
     }
 
-    - (void)application:(UIApplication *) application handleActionWithIdentifier: (NSString *) identifier forRemoteNotification: (NSDictionary *) notification
-  completionHandler: (void (^)()) completionHandler {
+    - (void)application:(UIApplication *) application handleActionWithIdentifier: (NSString *) identifier forRemoteNotification: (NSDictionary *) notification completionHandler: (void (^)()) completionHandler {  
         [[BlueShift sharedInstance].appDelegate handleActionWithIdentifier:identifier forRemoteNotification:notification completionHandler:completionHandler];
     }
 
@@ -191,7 +190,40 @@ Need to configure Push notification and background event batch upload
     }
 
 ###Swift###
+    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+        BlueShift.sharedInstance().appDelegate.register(forRemoteNotification: deviceToken)
+    }
+    
+    func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
+        BlueShift.sharedInstance().appDelegate.failedToRegisterForRemoteNotificationWithError(error)
+    }
+    
+    func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable : Any], fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
+        BlueShift.sharedInstance().appDelegate.handleRemoteNotification(userInfo, for: application, fetchCompletionHandler: completionHandler)
+    }
+    
+    func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable : Any]) {
+        BlueShift.sharedInstance().appDelegate.application(application, handleRemoteNotification: userInfo)
+    }
+    
+    func application(_ application: UIApplication, didReceive notification: UILocalNotification) {
+        BlueShift.sharedInstance().appDelegate.application(application, handle: notification)
+    }
+    
+    func application(_ application: UIApplication, handleActionWithIdentifier identifier: String?, forRemoteNotification userInfo: [AnyHashable : Any], completionHandler: @escaping () -> Void) {
+        BlueShift.sharedInstance().appDelegate.handleAction(withIdentifier: identifier, forRemoteNotification: userInfo, completionHandler: completionHandler)
+    }
 
+    - (void)applicationDidEnterBackground:(UIApplication *)application {
+        // Use this method to release shared resources, save user data, invalidate timers, and store enough application state information to restore your application to its current state in case it is terminated later.
+        // If your application supports background execution, this method is called instead of applicationWillTerminate: when the user quits.
+        [[BlueShift sharedInstance].appDelegate appDidEnterBackground:application];
+    }
+
+    - (void)applicationDidBecomeActive:(UIApplication *)application {
+        // Restart any tasks that were paused (or not yet started) while the application was inactive. If the application was previously in the background, optionally refresh the user interface.
+        [[BlueShift sharedInstance].appDelegate appDidBecomeActive:application];
+    }
 
 
 ##Setting user info##
