@@ -30,6 +30,9 @@ add the following code inside `- (BOOL)application:(UIApplication *)application 
      [config setCartPageURL:[NSURL URLWithString:@"Cart page URL here"]];
      [config setOfferPageURL:[NSURL URLWithString:@"Offer page URL here"]];
 
+     // For Carousel push notification deep linking for each image
+     [config setAppGroupID:@"Your App Group ID here"];
+
      // Set Batch upload interval period in seconds
      [[BlueShiftBatchUploadConfig sharedInstance] setBatchUploadTimer:60.0];
     
@@ -57,7 +60,10 @@ add the following code inside `- (BOOL)application:(UIApplication *)application 
         config.productPageURL = NSURL.init(string: "Product page URL here") as URL!
         config.cartPageURL = NSURL.init(string: "Cart page URL here") as URL!
         config.offerPageURL = NSURL.init(string: "Offer page URL here") as URL!
-        
+
+        // For Carousel push notification deep linking for each image
+        config.appGroupID = "Your App Group ID here"       
+
         // Set Batch upload interval period in seconds
         BlueShiftBatchUploadConfig.sharedInstance().batchUploadTimer = 90;
         
@@ -106,6 +112,9 @@ But if application try to accesss `[UIApplication sharedApplication].delegate` i
      [config setCartPageURL:[NSURL URLWithString:@"Cart page URL here"]];
      [config setOfferPageURL:[NSURL URLWithString:@"Offer page URL here"]];
 
+     // For Carousel push notification deep linking for each image
+     [config setAppGroupID:@"Your App Group ID here"];
+
      // Set Batch upload interval period in seconds
      [[BlueShiftBatchUploadConfig sharedInstance] setBatchUploadTimer:60.0];
     
@@ -136,7 +145,10 @@ But if application try to accesss `[UIApplication sharedApplication].delegate` i
         config.productPageURL = NSURL.init(string: "Product page URL here") as URL!
         config.cartPageURL = NSURL.init(string: "Cart page URL here") as URL!
         config.offerPageURL = NSURL.init(string: "Offer page URL here") as URL!
-        
+
+        // For Carousel push notification deep linking for each image
+        config.appGroupID = "Your App Group ID here"          
+
         // Set Batch upload interval period in seconds
         BlueShiftBatchUploadConfig.sharedInstance().batchUploadTimer = 90;
         
