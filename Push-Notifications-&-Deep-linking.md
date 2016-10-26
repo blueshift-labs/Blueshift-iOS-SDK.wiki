@@ -43,7 +43,8 @@ If developer want to get push notification data payload inside the view controll
     - (void)handlePushDictionary:(NSDictionary *)pushDictionary;
 
 
-If developer need to set up deep linking for each image in the carousel push notification, need to do following set ups
+If developer need to set up deep linking for each image in the carousel push notification, need to do following set ups   
+
 1. Developer need to update both development and production provisioning profile with app group added  
 2. For adding App Group , Go to you apple developer portal select Certificate,Identifiers and Profile   
 3. Select App Groups from Identifiers section and add a new App Group ID   
