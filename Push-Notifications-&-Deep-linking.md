@@ -44,17 +44,17 @@ If developer want to get push notification data payload inside the view controll
 
 
 If developer need to set up deep linking for each image in the carousel push notification, need to do following set ups
-1. Developer need to update both development and production provisioning profile with app group added
-2. For adding App Group , Go to you apple developer portal select Certificate,Identifiers and Profile
-3. Select App Groups from Identifiers section and add a new App Group ID
-3. Select App ids from identifiers section and pick you app identifier from it.
-4. Select Edit button, tick App Groups, press Edit button and add select app group id you previously created.
-5. Select Notification content extension identifier from app ids list and do the same thing which is done for app id.(step 4)
-6. In XCode under project Targets select you app schema.
-7. Select Capabilities tab then enable App Groups and add you app group id there and select it
-8. Select notification content extension schema under Targets and do the step 7
-9. Pass this app group id during SDK initialization `[config setAppGroupID:@"App Group ID here"];` for objective C , `config.appGroupID = "App Group ID here"` for swift
-10. Pass same group id for notification content extension also, inside `viewDidLoad` in `NotificationViewController` `self.appGroupID = @"App Group ID here";`
+1. Developer need to update both development and production provisioning profile with app group added  
+2. For adding App Group , Go to you apple developer portal select Certificate,Identifiers and Profile   
+3. Select App Groups from Identifiers section and add a new App Group ID   
+3. Select App ids from identifiers section and pick you app identifier from it.   
+4. Select Edit button, tick App Groups, press Edit button and add select app group id you previously created.   
+5. Select Notification content extension identifier from app ids list and do the same thing which is done for app id.(step 4)    
+6. In XCode under project Targets select you app schema.    
+7. Select Capabilities tab then enable App Groups and add you app group id there and select it     
+8. Select notification content extension schema under Targets and do the step 7    
+9. Pass this app group id during SDK initialization `[config setAppGroupID:@"App Group ID here"];` for objective C , `config.appGroupID = "App Group ID here"` for swift    
+10. Pass same group id for notification content extension also, inside `viewDidLoad` in `NotificationViewController` `self.appGroupID = @"App Group ID here";`     
 
 ###Objective C###
     - (void)viewDidLoad {
