@@ -75,4 +75,4 @@ If developer need to set up deep linking for each image in the carousel push not
 
 SDK will do default deep linking for each image if developer need to override it implement the following delegate inside AppDelegate
 
-    - (void) handleCarouselPushForCategory:(NSString *)categoryName clickedWithDetails:(NSDictionary *)detalis andDeepLinkURL:(NSString *)url;
+    - (void) handleCarouselPushForCategory:(NSString *)categoryName clickedWithIndex:(NSInteger)index withDetails:(NSDictionary *)details;
