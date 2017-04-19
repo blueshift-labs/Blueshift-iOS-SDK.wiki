@@ -18,7 +18,7 @@ These events enable accurate tracking and statistics around push notifications. 
 
 Called when a push message is received and a notification is displayed to the user.
 
-   - (void)trackPushViewedWithParameters:(NSDictionary *)userInfo canBacthThisEvent:(BOOL)isBatchEvent;
+    - (void)trackPushViewedWithParameters:(NSDictionary *)userInfo canBacthThisEvent:(BOOL)isBatchEvent;
 
 ### 2. Notification Click ###
 
