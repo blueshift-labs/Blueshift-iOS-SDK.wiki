@@ -18,20 +18,12 @@ These events enable accurate tracking and statistics around push notifications. 
 
 Called when a push message is received and a notification is displayed to the user.
 
-    - (void)trackPushViewed;
-    - (void)trackPushViewedWithParameters:(NSDictionary *)parameters;
+   - (void)trackPushViewedWithParameters:(NSDictionary *)userInfo canBacthThisEvent:(BOOL)isBatchEvent;
 
 ### 2. Notification Click ###
 
 Called when the user clicks on the notification or any button on the notification.
 
-    - (void)trackPushClicked;
-    - (void)trackPushClickedWithParameters:(NSDictionary *)parameters;
+    - (void)trackPushClickedWithParameters:(NSDictionary *)userInfo canBatchThisEvent:(BOOL)isBatchEvent;
 
-
-### 3. Notification - App Open ###
-
-Called when a page from the application is opened by the user clicking on the notification.
-
-    - (BOOL)trackOpenURLWithCampaignURLString:(NSString *)campaignURLString andParameters:(NSDictionary *)parameters;
 
