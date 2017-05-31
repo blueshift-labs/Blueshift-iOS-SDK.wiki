@@ -91,21 +91,29 @@ Below is an example for a url scheme which enables deeplinking through two view 
     blueshiftdemoapp://com.blueshift.demoapp/viewcontroller1/viewcontroller2
 
 ## Disable functionalities
- if Developer want to disable BlueShift push notification, BlueShift analytics, BlueShift analytics accesssing locations can be configured during SDK Initialization. By default SDK will enable these functionalities.
+ If developer want to disable BlueShift push notification, BlueShift analytics, BlueShift analytics accesssing locations can be configured during SDK Initialization. By default SDK will enable these functionalities.
     
 ### Objective C
     // Disable BlueShift Push Notification
     [config setEnablePushNotification:NO];
+
+
     // Disable BlueShift Analytics accessing location
     [config setEnableLocationAccess:NO];
+
+
     // Disable BlueShift Analytics
     [config setEnableAnalytics:NO];
 
 ### Swift
     // Disable BlueShift Push Notification
     config.enablePushNotification = false
+
+
     // Disable BlueShift Analytics accessing location
     config.enableLocationAccess = false
+
+
     // Disable BlueShift Analytics
     config.enableAnalytics = false
 
