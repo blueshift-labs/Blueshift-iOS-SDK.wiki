@@ -1,18 +1,18 @@
-##Initializing SDK##
+## Initializing SDK
 
 import BlueShift SDK header inside AppDelegate.h file
 
-###Objective C###
+### Objective C
     #import <BlueShift-iOS-SDK/BlueShift.h>    
     @interface AppDelegate : UIResponder <UIApplicationDelegate, BlueShiftPushDelegate>
 
-###Swift###
+### Swift
     import BlueShift_iOS_SDK
     class AppDelegate: UIResponder, UIApplicationDelegate, BlueShiftPushDelegate {
 
 add the following code inside `- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {`
 
-###Objective C###
+### Objective C
     - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
      // Override point for customization after application launch.
     
@@ -42,7 +42,7 @@ add the following code inside `- (BOOL)application:(UIApplication *)application 
      return YES;
     }
 
-###Swift###
+### Swift
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
         // Override point for customization after application launch.
@@ -74,7 +74,7 @@ add the following code inside `- (BOOL)application:(UIApplication *)application 
     }
 
 Learn more about Batch and Real-time events [here] (https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/Batch-&-Real-time-events)
-####Format for deeplinking URL####
+#### Format for deeplinking URL
 
 `<scheme>://<scheme_identifier>/<view_controller_identifier_1>/../<view_controller_identifi
 er_n>`
@@ -91,7 +91,7 @@ Below is an example for a url scheme which enables deeplinking through two view 
     blueshiftdemoapp://com.blueshift.demoapp/viewcontroller1/viewcontroller2
 
 ## Disable functionalities
- if Developer want to disable BlueShift push notification, BlueShift analytics, BlueShift analytics accesssing locations can be configure during SDK Initialization. By default SDK will enable these functionalities.
+ if Developer want to disable BlueShift push notification, BlueShift analytics, BlueShift analytics accesssing locations can be configured during SDK Initialization. By default SDK will enable these functionalities.
     
 ### Objective C
     // Disable BlueShift Push Notification
@@ -109,11 +109,11 @@ Below is an example for a url scheme which enables deeplinking through two view 
     // Disable BlueShift Analytics
     config.enableAnalytics = false
 
-###Auto Integration###
+### Auto Integration
 Call `+ (void) autoIntegration` after calling `+ (void) initWithConfiguration:(BlueShiftConfig *)config` for making things simpler, it will set `[UIApplication sharedApplication].delegate` to Instance of `BlueShiftAppDelegate` and it will handle all appDelegate methods, developer need not implement any `appDelegate` mehtods.  
 But if application try to accesss `[UIApplication sharedApplication].delegate` it will retrun `BlueShiftAppDelegate` instead of `appDelegate` if it cause any trouble go with manual integration.
 
-###Objective C###
+### Objective C
     - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
      // Override point for customization after application launch.
     
@@ -146,7 +146,7 @@ But if application try to accesss `[UIApplication sharedApplication].delegate` i
      return YES;
     }
 
-###Swift###
+### Swift
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
         // Override point for customization after application launch.
@@ -180,11 +180,10 @@ But if application try to accesss `[UIApplication sharedApplication].delegate` i
         return true
     }
 
-###Manual Integration###
+### Manual Integration
 Need to configure Push notification and background event batch upload 
 
-###Objective C###
-
+### Objective C
     - (void)application:(UIApplication *)application didRegisterForRemoteNotificationsWithDeviceToken:(nonnull NSData *)deviceToken {
         [[BlueShift sharedInstance].appDelegate registerForRemoteNotification:deviceToken];
     }
@@ -220,7 +219,7 @@ Need to configure Push notification and background event batch upload
         [[BlueShift sharedInstance].appDelegate appDidBecomeActive:application];
     }
 
-###Swift###
+### Swift
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
         BlueShift.sharedInstance().appDelegate.register(forRemoteNotification: deviceToken)
     }
@@ -257,10 +256,10 @@ Need to configure Push notification and background event batch upload
     }
 
 
-##Setting user info##
+## Setting user info
 The `BlueShiftUserInfo` class helps sending the user related details to Blueshift. If the values are set after sign in, they will be used for building the events params for all events going forward. Here is an example of setting customer id and email after user sign in.
 
-###Objective C###
+### Objective C
     // sign in complete
     [BlueShiftUserInfo sharedInstance] setEmail:@"Email ID here"];
     [[BlueShiftUserInfo sharedInstance] setRetailerCustomerID:@"Customer ID here"];
@@ -270,7 +269,7 @@ The `BlueShiftUserInfo` class helps sending the user related details to Blueshif
     // It is important to save the instance of BlueShiftUserInfo after it has been updated  
     [[BlueShiftUserInfo sharedInstance] save];
 
-###Swift###
+### Swift
     // sign in complete
     BlueShiftUserInfo.sharedInstance().email = "Email ID here"
     BlueShiftUserInfo.sharedInstance().retailerCustomerID = "Customer ID here"
