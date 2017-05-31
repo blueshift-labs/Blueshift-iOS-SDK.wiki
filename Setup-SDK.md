@@ -90,6 +90,25 @@ Below is an example for a url scheme which enables deeplinking through two view 
 
     blueshiftdemoapp://com.blueshift.demoapp/viewcontroller1/viewcontroller2
 
+## Disable functionalities
+ if Developer want to disable BlueShift push notification, BlueShift analytics, BlueShift analytics accesssing locations can be configure during SDK Initialization. By default SDK will enable these functionalities.
+    
+### Objective C
+    // Disable BlueShift Push Notification
+    [config setEnablePushNotification:NO];
+    // Disable BlueShift Analytics accessing location
+    [config setEnableLocationAccess:NO];
+    // Disable BlueShift Analytics
+    [config setEnableAnalytics:NO];
+
+### Swift
+    // Disable BlueShift Push Notification
+    config.enablePushNotification = false
+    // Disable BlueShift Analytics accessing location
+    config.enableLocationAccess = false
+    // Disable BlueShift Analytics
+    config.enableAnalytics = false
+
 ###Auto Integration###
 Call `+ (void) autoIntegration` after calling `+ (void) initWithConfiguration:(BlueShiftConfig *)config` for making things simpler, it will set `[UIApplication sharedApplication].delegate` to Instance of `BlueShiftAppDelegate` and it will handle all appDelegate methods, developer need not implement any `appDelegate` mehtods.  
 But if application try to accesss `[UIApplication sharedApplication].delegate` it will retrun `BlueShiftAppDelegate` instead of `appDelegate` if it cause any trouble go with manual integration.
