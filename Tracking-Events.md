@@ -105,12 +105,12 @@ You may call the `trackScreenViewedForViewController` method to send page_load(s
 
 The `trackProductViewedWithSKU` method can be used to track views of a particular product. It also takes the common attributes like sku and category id. Developer is also allowed to pass additional parameters as `NSDictionary`.
 
-###Objective C###
+### Objective C ###
     - (void)trackProductViewedWithSKU:(NSString *)sku andCategoryID:(NSInteger)categoryID canBatchThisEvent:(BOOL)isBatchEvent;
 
     [[BlueShift sharedInstance] trackProductViewedWithSKU:@"Product SKU here" andCategoryID:@"Category ID here" canBatchThisEvent:YES/NO];
 
-###Swift###
+### Swift ###
     BlueShift.sharedInstance().trackProductViewed(withSKU: String!, andCategoryID: Int, canBatchThisEvent: Bool)
     
     BlueShift.sharedInstance().trackProductViewed(withSKU: "Product SKU here", andCategoryID: CategoryID, canBatchThisEvent: true/false)
@@ -118,12 +118,12 @@ The `trackProductViewedWithSKU` method can be used to track views of a particula
 
 If any additional parameters are to be sent along.
 
-###Objective C###
+### Objective C ###
     - (void)trackProductViewedWithSKU:(NSString *)sku andCategoryID:(NSInteger)categoryID withParameter:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
 
     [[BlueShift sharedInstance] trackProductViewedWithSKU:@"Product SKU here" andCategoryID:@"Category ID here" withParameter:parametersDictionary canBatchThisEvent:YES/NO];
 
-###Swift###
+### Swift ###
 
     BlueShift.sharedInstance().trackProductViewed(withSKU: String!, andCategoryID: Int, withParameter: [AnyHashable : Any]!, canBatchThisEvent: Bool)
     BlueShift.sharedInstance().trackProductViewed(withSKU: "Product SKU here", andCategoryID: 1234, withParameter: paramsDictionary, canBatchThisEvent: false)
@@ -132,23 +132,23 @@ If any additional parameters are to be sent along.
 
 The `trackAddToCartWithSKU` method can be used for tracking add to cart event. This can be called when the add to cart button is clicked. Or when the add to cart API call is complete.
 
-###Objective C###
+### Objective C ###
     - (void)trackAddToCartWithSKU:(NSString *)sku andQuantity:(NSInteger)quantity canBatchThisEvent:(BOOL)isBatchEvent;
 
     [[BlueShift sharedInstance] trackAddToCartWithSKU:@"Product SKU here" andQuantity:quantity canBatchThisEvent:YES/NO];
 
-###Swift###
+### Swift ###
     BlueShift.sharedInstance().trackAddToCart(withSKU: String!, andQuantity: Int, canBatchThisEvent: Bool)
     BlueShift.sharedInstance().trackAddToCart(withSKU: "Product SKU here", andQuantity: quantity, canBatchThisEvent: false)
 
 If any additional parameters are to be sent along.
     
-###Objective C###
+### Objective C ###
     - (void)trackAddToCartWithSKU:(NSString *)sku andQuantity:(NSInteger)quantity andParameters:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
 
     [[BlueShift sharedInstance] trackAddToCartWithSKU:@"Product SKU here" andQuantity:quantity andParameters:parametersDictionary canBatchThisEvent:YES/NO];
 
-###Swift###
+### Swift ###
     BlueShift.sharedInstance().trackAddToCart(withSKU: String!, andQuantity: Int, andParameters: [AnyHashable : Any]!, canBatchThisEvent: Bool)
     BlueShift.sharedInstance().trackAddToCart(withSKU: "Product SKU", andQuantity: quantity, andParameters: paramsDictionary, canBatchThisEvent: true)
 
