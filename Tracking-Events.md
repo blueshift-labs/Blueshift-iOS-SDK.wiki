@@ -11,20 +11,20 @@ Your application can also send custom JSON to Blueshift
 The `trackEventForEventName` method helps the developer to track custom events created by them with custom attributes.
 
 without parameters:  
-###Objective c###
+### Objective c ###
 
     - (void)trackEventForEventName:(NSString *)eventName canBatchThisEvent:(BOOL)isBatchEvent;
 
     [[BlueShift sharedInstance] trackEventForEventName:@"your_custom_event_name" canBatchThisEvent:YES];
 
-###Swift###
+### Swift ###
     
     BlueShift.sharedInstance().trackEvent(forEventName: String, canBatchThisEvent: Bool)
     BlueShift.sharedInstance().trackEvent(forEventName: "testing swift", canBatchThisEvent: false)
 
 with parameters:  
 
-###Objective C###
+### Objective C ###
     - (void)trackEventForEventName:(NSString *)eventName andParameters:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
 
     NSDictionary *params = @{
@@ -33,7 +33,7 @@ with parameters:
                             }
     [[BlueShift sharedInstance] trackEventForEventName:@"your_custom_event_name" andParameters:params canBatchThisEvent:NO];
 
-###Swift###
+### Swift ###
 
     BlueShift.sharedInstance().trackEvent(forEventName: String!, andParameters: [AnyHashable : Any]!, canBatchThisEvent: Bool)
 
@@ -44,7 +44,7 @@ with parameters:
 
 The `identifyUser` event is used for identifying the end-user logged into the app. The primary identifier used to identify a user is device id(recommended to IDFV). The device id is set during the SDK initialization and is automatically sent to Blueshift. In addition to sending the device id, we recommend that you set the email and customer id where ever available. This would ensure that we a user resets the device id, we can still attribute events and generate recommendations. 
 
-###Objective C###
+### Objective C ###
 
     - (void)identifyUserWithDetails:(NSDictionary *)details canBatchThisEvent:(BOOL)isBatchEvent;
 
@@ -66,7 +66,7 @@ The `identifyUser` event is used for identifying the end-user logged into the ap
 
     [[BlueShift sharedInstance] identifyUserWithEmail:@"Your Email ID here" andDetails:details canBatchThisEvent:YES];
 
-###Swift###
+### Swift ###
 
     BlueShift.sharedInstance().identifyUser(withDetails: [AnyHashable : Any]!, canBatchThisEvent: Bool)
 
@@ -156,7 +156,7 @@ If any additional parameters are to be sent along.
 
 The `trackCheckOutCartWithProducts` method tracks the cart checkout event. The first argument to the method is array of products. This product model is included in the SDK. You may create instances and set the values in it using your product instance.
 
-###Objective C###
+### Objective C ###
     - (void)trackCheckOutCartWithProducts:(NSArray *)products andRevenue:(float)revenue andDiscount:(float)discount andCoupon:(NSString *)coupon canBatchThisEvent:(BOOL)isBatchEvent;
 
     BlueShiftProduct *product1 = [[BlueShiftProduct alloc] init];
@@ -178,7 +178,7 @@ The `trackCheckOutCartWithProducts` method tracks the cart checkout event. The f
 
     [[BlueShift sharedInstance] trackCheckOutCartWithProducts:products andRevenue:revenue andDiscount:discount andCoupon:coupon canBatchThisEvent:YES/NO];
 
-###Swift###
+### Swift ###
     BlueShift.sharedInstance().trackCheckOutCart(withProducts: [Any]!, andRevenue: Float, andDiscount: Float, andCoupon: String!, canBatchThisEvent: Bool)
 
     let product1 = BlueShiftProduct()
@@ -201,7 +201,7 @@ The `trackCheckOutCartWithProducts` method tracks the cart checkout event. The f
 
 If any additional parameters are to be sent along.
 
-###Objective C###
+### Objective C ###
     - (void)trackCheckOutCartWithProducts:(NSArray *)products andRevenue:(float)revenue andDiscount:(float)discount andCoupon:(NSString *)coupon andParameters:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
 
     BlueShiftProduct *product1 = [[BlueShiftProduct alloc] init];
@@ -223,7 +223,7 @@ If any additional parameters are to be sent along.
 
     [[BlueShift sharedInstance] trackCheckOutCartWithProducts:products andRevenue:revenue andDiscount:discount andCoupon:coupon andParameters:parametersDictionary canBatchThisEvent:YES/NO];
 
-###Swift###
+### Swift ###
     
     BlueShift.sharedInstance().trackCheckOutCart(withProducts: [Any]!, andRevenue: Float, andDiscount: Float, andCoupon: String!, andParameters: [AnyHashable : Any]!, canBatchThisEvent: Bool)
 
@@ -250,7 +250,7 @@ If any additional parameters are to be sent along.
 
 The `trackProductsPurchased` allows the developer to track a completed product purchase.
 
-###Objective C###
+### Objective C ###
   
     - (void)trackProductsPurchased:(NSArray *)products withOrderID:(NSString *)orderID andRevenue:(float)revenue andShippingCost:(float)shippingCost andDiscount:(float)discount andCoupon:(NSString *)coupon canBatchThisEvent:(BOOL)isBatchEvent;
 
@@ -273,7 +273,7 @@ The `trackProductsPurchased` allows the developer to track a completed product p
 
     [[BlueShift sharedInstance] trackProductsPurchased:products withOrderID:orderID andRevenue:revenue andShippingCost:shippingCost andDiscount:discount andCoupon:coupon canBatchThisEvent:YES/NO];
 
-###Swift###
+### Swift ###
 
     BlueShift.sharedInstance().trackProductsPurchased([Any]!, withOrderID: String!, andRevenue: Float, andShippingCost: Float, andDiscount: Float, andCoupon: String!, canBatchThisEvent: Bool)
 
@@ -298,7 +298,7 @@ The `trackProductsPurchased` allows the developer to track a completed product p
 
 If any additional parameters are to be sent along.
 
-###Objective C###
+### Objective C ###
 
     - (void)trackProductsPurchased:(NSArray *)products withOrderID:(NSString *)orderID andRevenue:(float)revenue andShippingCost:(float)shippingCost andDiscount:(float)discount andCoupon:(NSString *)coupon andParameters:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
 
@@ -321,7 +321,7 @@ If any additional parameters are to be sent along.
 
     [[BlueShift sharedInstance] trackProductsPurchased:products withOrderID:orderID andRevenue:revenue andShippingCost:shippingCost andDiscount:discount andCoupon:coupon andParameters:parameters canBatchThisEvent:YES/NO];
 
-###Swift###
+### Swift ###
     
     BlueShift.sharedInstance().trackProductsPurchased([Any]!, withOrderID: String!, andRevenue: Float, andShippingCost: Float, andDiscount: Float, andCoupon: String!, andParameters: [AnyHashable : Any]!, canBatchThisEvent: Bool)
 
@@ -348,25 +348,25 @@ If any additional parameters are to be sent along.
 
 The `trackPurchaseCancelForOrderID` tracks the cancellation event for an completed order.
 
-###Objective C###
+### Objective C ###
 
     - (void)trackPurchaseCancelForOrderID:(NSString *)orderID canBatchThisEvent:(BOOL)isBatchEvent;
 
     [[BlueShift sharedInstance] trackPurchaseCancelForOrderID:orderID canBatchThisEvent:YES/NO];
 
-###Swift###
+### Swift ###
 
     BlueShift.sharedInstance().trackPurchaseCancel(forOrderID: String!, canBatchThisEvent: Bool)
     BlueShift.sharedInstance().trackPurchaseCancel(forOrderID: orderID, canBatchThisEvent: true/false)
 
 If any additional parameters are to be sent along.
 
-###Objective C###
+### Objective C ###
     - (void)trackPurchaseCancelForOrderID:(NSString *)orderID andParameters:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
 
     [[BlueShift sharedInstance] trackPurchaseCancelForOrderID:orderID andParameters:parameters canBatchThisEvent:YES/NO];
 
-###Swift###
+### Swift ###
     
     BlueShift.sharedInstance().trackPurchaseCancel(forOrderID: String!, andParameters: [AnyHashable : Any]!, canBatchThisEvent: Bool)
     BlueShift.sharedInstance().trackPurchaseCancel(forOrderID: orderID, andParameters: paramsDictionary, canBatchThisEvent: true/false)
@@ -374,7 +374,7 @@ If any additional parameters are to be sent along.
 ## 9. Purchase return ##
 The `trackPurchaseReturnForOrderID` method tracks the purchase return. You may call this api once the purchase return Api call is complete.
 
-###Objective C###
+### Objective C ###
 
     - (void)trackPurchaseReturnForOrderID:(NSString *)orderID andProducts:(NSArray *)products canBatchThisEvent:(BOOL)isBatchEvent;
  
@@ -397,7 +397,7 @@ The `trackPurchaseReturnForOrderID` method tracks the purchase return. You may c
 
     [[BlueShift sharedInstance] trackPurchaseReturnForOrderID:orderID andProducts:products canBatchThisEvent:YES/NO];
 
-###Swift###
+### Swift ###
 
      BlueShift.sharedInstance().trackPurchaseReturn(forOrderID: String!, andProducts: [Any]!, canBatchThisEvent: Bool)
 
@@ -421,7 +421,7 @@ The `trackPurchaseReturnForOrderID` method tracks the purchase return. You may c
 
 If any additional parameters are to be sent along.
 
-###Objective C###
+### Objective C ###
     - (void)trackPurchaseReturnForOrderID:(NSString *)orderID andProducts:(NSArray *)products andParameters:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
 
     BlueShiftProduct *product1 = [[BlueShiftProduct alloc] init];
@@ -443,7 +443,7 @@ If any additional parameters are to be sent along.
 
     [[BlueShift sharedInstance] trackPurchaseReturnForOrderID:orderID andProducts:products andParameters:parameters canBatchThisEvent:YES/NO];
 
-###Swift###
+### Swift ###
 
     BlueShift.sharedInstance().trackPurchaseReturn(forOrderID: String!, andProducts: [Any]!, andParameters: [AnyHashable : Any]!, canBatchThisEvent: Bool)
 
@@ -472,29 +472,29 @@ The `trackProductSearchWithSkuArray` helps tracking the search events inside hos
 
 The method has 3 implementation, with optional filters and extra arguments.
 
-###Objective C###
+### Objective C ###
     - (void)trackProductSearchWithSkuArray:(NSArray *)skuArray andNumberOfResults:(NSInteger)numberOfResults andPageNumber:(NSInteger)pageNumber andQuery:(NSString *)query andParameters:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
 
-###Swift###
+### Swift ###
     
     BlueShift.sharedInstance().trackProductSearch(withSkuArray: [Any]!, andNumberOfResults: Int, andPageNumber: Int, andQuery: String!, andParameters: [AnyHashable : Any]!, canBatchThisEvent: Bool)
 
 With optional filters.
 
-###Objective C###
+### Objective C ###
     - (void)trackProductSearchWithSkuArray:(NSArray *)skuArray andNumberOfResults:(NSInteger)numberOfResults andPageNumber:(NSInteger)pageNumber andQuery:(NSString *)query andFilters:(NSDictionary *)filters canBatchThisEvent:(BOOL)isBatchEvent;
 
-###Swift###
+### Swift ###
     BlueShift.sharedInstance().trackProductSearch(withSkuArray: [Any]!, andNumberOfResults: Int, andPageNumber: Int, andQuery: String!, andFilters: [AnyHashable : Any]!, canBatchThisEvent: Bool)
 
 
 With optionalAttr values
 
-###Objective C###
+### Objective C ###
 
     - (void)trackProductSearchWithSkuArray:(NSArray *)skuArray andNumberOfResults:(NSInteger)numberOfResults andPageNumber:(NSInteger)pageNumber andQuery:(NSString *)query andFilters:(NSDictionary *)filters andParameters:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
 
-###Swift###
+### Swift ###
    
     BlueShift.sharedInstance().trackProductSearch(withSkuArray: [Any]!, andNumberOfResults: Int, andPageNumber: Int, andQuery: String!, andFilters: [AnyHashable : Any]!, andParameters: [AnyHashable : Any]!, canBatchThisEvent: Bool)
 
@@ -503,33 +503,33 @@ With optionalAttr values
 ### i. Subscribe for email list ###
 
 The `trackEmailListSubscriptionForEmail` method can be used for tracking email subscription event.
-###Objective C###
+### Objective C ###
     - (void)trackEmailListSubscriptionForEmail:(NSString *)email canBatchThisEvent:(BOOL)isBatchEvent;
 
-###Swift###
+### Swift ###
     BlueShift.sharedInstance().trackEmailListSubscription(forEmail: String!, canBatchThisEvent: Bool)
 
 With optional additional parameters
-###Objective C###
+### Objective C ###
     - (void)trackEmailListSubscriptionForEmail:(NSString *)email andParameters:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
 
-###Swift###
+### Swift ###
     BlueShift.sharedInstance().trackEmailListSubscription(forEmail: String!, andParameters: [AnyHashable : Any]!, canBatchThisEvent: Bool)
 
 ### ii. Unsubscribe from email list ###
 
 The `trackEmailListUnsubscriptionForEmail` method can be used for tracking email unsubscription event.
-###Objective C###
+### Objective C ###
     - (void)trackEmailListUnsubscriptionForEmail:(NSString *)email canBatchThisEvent:(BOOL)isBatchEvent;
 
-###Swift###
+### Swift ###
     BlueShift.sharedInstance().trackEmailListUnsubscription(forEmail: String!, canBatchThisEvent: Bool)
 
 With optional additional parameters
-###Objective C###
+### Objective C ###
     - (void)trackEmailListUnsubscriptionForEmail:(NSString *)email andParameters:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
 
-###Swift###
+### Swift ###
     BlueShift.sharedInstance().trackEmailListUnsubscription(forEmail: String!, andParameters: [AnyHashable : Any]!, canBatchThisEvent: Bool)
 
 
@@ -542,70 +542,70 @@ The APIs under this section is used to track the events on a subscription.
 
 Initializes the subscription. If the subscription state is `BlueShiftSubscriptionStateStart` or `BlueShiftSubscriptionStateUpgrade` event "subscription_upgrade" is fired, else if the state is `BlueShiftSubscriptionStateDowngrade`, then event "subscription_downgrade" is fired.
 
-###Objective C###
+### Objective C ###
     - (void)trackSubscriptionInitializationForSubscriptionState:(BlueShiftSubscriptionState)subscriptionState andCycleType:(NSString *)cycleType andCycleLength:(NSInteger)cycleLength andSubscriptionType:(NSString *)subscriptionType andPrice:(float)price andStartDate:(NSTimeInterval)startDate canBatchThisEvent:(BOOL)isBatchEvent;
 
-###Swift###
+### Swift ###
     BlueShift.sharedInstance().trackSubscriptionInitialization(for: BlueShiftSubscriptionState, andCycleType: String!, andCycleLength: Int, andSubscriptionType: String!, andPrice: Float, andStartDate: TimeInterval, canBatchThisEvent: Bool)
 
 With optional additional parameters
 
-###Objective C###
+### Objective C ###
     - (void)trackSubscriptionInitializationForSubscriptionState:(BlueShiftSubscriptionState)subscriptionState andCycleType:(NSString *)cycleType andCycleLength:(NSInteger)cycleLength andSubscriptionType:(NSString *)subscriptionType andPrice:(float)price andStartDate:(NSTimeInterval)startDate andParameters:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
 
-###Swift###
+### Swift ###
     BlueShift.sharedInstance().trackSubscriptionInitialization(for: BlueShiftSubscriptionState, andCycleType: String!, andCycleLength: Int, andSubscriptionType: String!, andPrice: Float, andStartDate: TimeInterval, andParameters: [AnyHashable : Any]!, canBatchThisEvent: Bool)
 
 ### ii. Pause ###
 
 The `trackSubscriptionPause` method will downgrade your currently active subscription.
 
-###Objective C###
+### Objective C ###
     - (void)trackSubscriptionPauseWithBatchThisEvent:(BOOL)isBatchEvent;
 
-###Swift###
+### Swift ###
     BlueShift.sharedInstance().trackSubscriptionPause(withBatchThisEvent: Bool)
 
 With optional additional parameters
 
-###Objective C###
+### Objective C ###
     - (void)trackSubscriptionPauseWithParameters:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
 
-###Swift###
+### Swift ###
     BlueShift.sharedInstance().trackSubscriptionPause(withParameters: [AnyHashable : Any]!, canBatchThisEvent: Bool)
 
 ### iii. Resume/UnPause ###
 
 The `trackSubscriptionUnpause` method will downgrade your currently paused subscription.
 
-###Objective C###
+### Objective C ###
     - (void)trackSubscriptionUnpauseWithBatchThisEvent:(BOOL)isBatchEvent;
 
-###Swift###
+### Swift ###
     BlueShift.sharedInstance().trackSubscriptionUnpause(withBatchThisEvent: Bool)
 
 With optional additional parameters
 
-###Objective C###
+### Objective C ###
     - (void)trackSubscriptionUnpauseWithParameters:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
 
-###Swift###
+### Swift ###
     BlueShift.sharedInstance().trackSubscriptionUnpause(withParameters: [AnyHashable : Any]!, canBatchThisEvent: Bool)
 
 ### iv. Cancel ###
 
 The `trackSubscriptionCancel` can be used for tracking the cancellation of currently running subscription.
 
-###Objective C###
+### Objective C ###
     - (void)trackSubscriptionCancelWithBatchThisEvent:(BOOL)isBatchEvent;
 
-###Swift###
+### Swift ###
     BlueShift.sharedInstance().trackSubscriptionCancel(withBatchThisEvent: Bool)
 
 With optional additional parameters
 
-###Objective C###
+### Objective C ###
     - (void)trackSubscriptionCancelWithParamters:(NSDictionary *)parameters canBatchThisEvent:(BOOL)isBatchEvent;
 
-###Swift###
+### Swift ###
     BlueShift.sharedInstance().trackSubscriptionCancel(withParamters: [AnyHashable : Any]!, canBatchThisEvent: Bool)
