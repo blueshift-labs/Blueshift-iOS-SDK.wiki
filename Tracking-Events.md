@@ -82,7 +82,7 @@ The `identifyUser` event is used for identifying the end-user logged into the ap
 
 You may call the `trackScreenViewedForViewController` method to send page_load(screen tracking) event. 
 
-###Objective C###
+### Objective C ###
     - (void)trackScreenViewedForViewController:(UIViewController *)viewController canBatchThisEvent:(BOOL)isBatchEvent;
 
     [[BlueShift sharedInstance] trackScreenViewedForViewController:self canBatchThisEvent:YES];
@@ -92,7 +92,7 @@ You may call the `trackScreenViewedForViewController` method to send page_load(s
 
     [[BlueShift sharedInstance] trackScreenViewedForViewController:self withParameters:parametersDictionary canBatchThisEvent:YES];
 
-###Swift###
+### Swift ###
 
     BlueShift.sharedInstance().trackScreenViewed(for: UIViewController!, canBatchThisEvent: Bool)
     BlueShift.sharedInstance().trackScreenViewed(for: self, canBatchThisEvent: true)
