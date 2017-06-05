@@ -2,28 +2,26 @@ The SDK supports rendering of simple, interactive and rich push notifications. T
 
 The application can override this notification framework by implementing its own notification rendering methods. If the application override the framework, it is important to call/implement the [notification events] (https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/Events-tracked-by-SDK#notification-tracking-events) to ensure accurate reporting. Below is an overview of the methods the application should override to implement its own notification framework. 
 
-###1. Override Register Remote Notification ###
+### 1. Override Register Remote Notification
 
     - (void)application:(UIApplication*)application didRegisterForRemoteNotificationsWithDeviceToken:(NSData*)deviceToken {
     }
 
 
-###2. Override Notification Action Delegate###
+### 2. Override Notification Action Delegate
 
     - (void)application:(UIApplication *) application handleActionWithIdentifier: (NSString *) identifier    forRemoteNotification: (NSDictionary *) notification completionHandler: (void (^)()) completionHandler {
     }
 
-###3. Override Notification Foreground and Background Fetching Delegate###
+### 3. Override Notification Foreground and Background Fetching Delegate
 
     - (void)application:(UIApplication *)application didReceiveRemoteNotification:(NSDictionary *)userInfo fetchCompletionHandler:(void (^)(UIBackgroundFetchResult result))handler {
     }
 
-**Note: This will disable dialog notification rendering**
-
-##Enable attachment Push notifications in iOS 10 and above##
+### Enable attachment Push notifications in iOS 10 and above
 iOS 10 has introduced push notification with images, gif, audio and video. This functionality run under app extension (Notification Service Extension), developer need to set up extension.
 
-###Set up Notification Service Extension###
+### Set up Notification Service Extension
 1. In Xcode 8 and above File -> New -> Target
 2. Select Notification Service Extension , press Next
 3. Fill the details in the pop up and press Finish.(Pop up ask you to add new schema, do it)
@@ -82,7 +80,7 @@ If you are using Cocoapod version 1.1 below you can use following way of integra
 
 it will add additional pod files required for app extension
 
-###Objective C###
+### Objective C
 
 1. open NotificationSevice.h and import header
 
@@ -115,7 +113,7 @@ inside NotificationService.m `- (void)didReceiveNotificationRequest:(UNNotificat
         self.contentHandler(self.bestAttemptContent);
     }
 
-###Swift###
+### Swift
 
 1. Create bridge-header file for notification service extension and import
     `#import <BlueShift-iOS-Extension-SDK/BlueShiftAppExtension.h>`
@@ -152,11 +150,11 @@ Inside NotificationService.swift `override func didReceive(_ request: UNNotifica
         }
      }
     
-##Carousel Push Notification (iOS 10 and above)##
+## Carousel Push Notification (iOS 10 and above)
 iOS 10 has introduced customized push notification too by Notification content extension (app extension).
 Developer need to add extension like did in Notification service extension for configuring carousel push notification , SDK support animated and non animated push notification with carousel themes, carousel type and theme can be set inside push notification payload.
 
-###Set up Notification Content Extension###
+### Set up Notification Content Extension
 1. In Xcode 8 and above File -> New -> Target
 2. Select Notification Content Extension , press Next
 3. Fill the details in the pop up and press Finish.(Pop up ask you to add new schema, do it)
@@ -241,7 +239,7 @@ Next step is need to install BlueShift-iOS-SDK pod app extension for notificatio
 
 it will add additional pod files required for app extension
 
-###Objective C###
+### Objective C
 Open MainInterface.storyboard and remove 'Hello World' UILabel  
 Open NotificationViewController.h and import header 
 
@@ -290,7 +288,7 @@ the file look like
 
     @end
 
-###Swift###
+### Swift
 Create bridge-header file for notification content extension and import
 
     `#import <BlueShift-iOS-Extension-SDK/BlueShiftAppExtension.h>`
