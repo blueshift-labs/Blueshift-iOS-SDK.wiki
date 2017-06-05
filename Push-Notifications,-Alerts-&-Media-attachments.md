@@ -68,7 +68,13 @@ The lazy option is:
 Next step is need to install BlueShift-iOS-SDK pod app extension for notification service extension
 
     target 'APP EXTENSION TARGET NAME' do
-      pod 'BlueShift-iOS-SDK/AppExtension', :git=> 'https://github.com/blueshift-labs/Blueshift-iOS-SDK'
+      pod 'BlueShift-iOS-Extension-SDK'
+    end
+
+### @ Deprecated
+If you are using Cocoapod version 1.1 below you can use following way of integration, since version 1.1 onward it doesn't support.
+    target 'APP EXTENSION TARGET NAME' do
+      pod 'BlueShift-iOS-SDK/AppExtension'
     end
 
     $ pod install
