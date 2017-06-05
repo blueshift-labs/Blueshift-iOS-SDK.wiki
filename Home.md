@@ -62,6 +62,7 @@ If you are integrating attachment media type push notification with Notification
 
 ### @ Deprecated
 If you are using Cocoapod version 1.1 below you can use following way of integration, since version 1.1 onward it doesn't support. 
+
     target 'APP EXTENSION TARGET NAME' do
       pod 'BlueShift-iOS-SDK/AppExtension'
     end
