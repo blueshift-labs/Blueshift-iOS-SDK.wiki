@@ -73,6 +73,7 @@ Next step is need to install BlueShift-iOS-SDK pod app extension for notificatio
 
 ### @ Deprecated
 If you are using Cocoapod version 1.1 below you can use following way of integration, since version 1.1 onward it doesn't support.
+
     target 'APP EXTENSION TARGET NAME' do
       pod 'BlueShift-iOS-SDK/AppExtension'
     end
@@ -84,6 +85,11 @@ it will add additional pod files required for app extension
 ###Objective C###
 
 1. open NotificationSevice.h and import header
+
+    `#import <BlueShift-iOS-Extension-SDK/BlueShiftAppExtension.h>`
+
+### @Deprecated
+If you are using `pod 'BlueShift-iOS-SDK/AppExtension'` go with
 
     `#import <BlueShift-iOS-SDK/BlueShiftAppExtension.h>`
 
@@ -112,7 +118,11 @@ inside NotificationService.m `- (void)didReceiveNotificationRequest:(UNNotificat
 ###Swift###
 
 1. Create bridge-header file for notification service extension and import
+    `#import <BlueShift-iOS-Extension-SDK/BlueShiftAppExtension.h>`
 
+### @Deprecated
+If you are using `pod 'BlueShift-iOS-SDK/AppExtension'` go with
+ 
     `#import <BlueShift-iOS-SDK/BlueShiftAppExtension.h>`
 
 2. Open NotificationService.swift , call this method for downloading and showing attachment in push notification
@@ -218,7 +228,13 @@ a sample one below
 Next step is need to install BlueShift-iOS-SDK pod app extension for notification content extension
 
     target 'APP EXTENSION TARGET NAME' do
-      pod 'BlueShift-iOS-SDK/AppExtension', :git=> 'https://github.com/blueshift-labs/Blueshift-iOS-SDK'
+      pod 'BlueShift-iOS-Extension-SDK'
+    end
+
+### @Deprecated
+
+    target 'APP EXTENSION TARGET NAME' do
+      pod 'BlueShift-iOS-SDK/AppExtension'
     end
 
     $ pod install
@@ -227,7 +243,12 @@ it will add additional pod files required for app extension
 
 ###Objective C###
 Open MainInterface.storyboard and remove 'Hello World' UILabel  
-Open NotificationViewController.h and import header `#import <BlueShift-iOS-SDK/BlueShiftAppExtension.h>`  
+Open NotificationViewController.h and import header 
+
+`#import <BlueShift-iOS-Extension-SDK/BlueShiftAppExtension.h>`
+
+### @Deprecated
+`#import <BlueShift-iOS-SDK/BlueShiftAppExtension.h>`  
 and inherit `NotificationViewController` from `BlueShiftCarousalViewController` instead of `UIViewController`  
 call `- (void)showCarouselForNotfication:(UNNotification *)notification` inside `- (void)didReceiveNotification:(UNNotification *)notification` in `NotificationViewController.m`
 
@@ -272,6 +293,9 @@ the file look like
 ###Swift###
 Create bridge-header file for notification content extension and import
 
+    `#import <BlueShift-iOS-Extension-SDK/BlueShiftAppExtension.h>`
+
+### @Deprecated
     `#import <BlueShift-iOS-SDK/BlueShiftAppExtension.h>`
 
 Open MainInterface.storyboard and remove 'Hello World' UILabel  
