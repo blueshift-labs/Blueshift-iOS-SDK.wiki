@@ -57,6 +57,12 @@ If you are using Swift, create bridge-header for your app and import following h
 If you are integrating attachment media type push notification with Notification Service Extension (for iOS 10 and above) add following lines too
 
     target 'APP EXTENSION TARGET NAME' do
+      pod 'BlueShift-iOS-Extension-SDK'
+    end
+
+### @ Deprecated
+If you are using Cocoapod version 1.1 below you can use following way of integration, since version 1.1 onward it doesn't support. 
+    target 'APP EXTENSION TARGET NAME' do
       pod 'BlueShift-iOS-SDK/AppExtension'
     end
 
