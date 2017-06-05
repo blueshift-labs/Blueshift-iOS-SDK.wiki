@@ -1,5 +1,6 @@
 * [Home](https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki)
 * [Integration](https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki#integration)
+* [.pem File Generation](https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/.pem-File-generation-from-push-notification-certificate)
 * [Setup SDK](https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/Setup-SDK)
 * [Batch & Real time events](https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/Batch-&-Real-time-events)
 * [Tracking Events](https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/Tracking-Events)
