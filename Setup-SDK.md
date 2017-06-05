@@ -287,7 +287,7 @@ The `BlueShiftUserInfo` class helps sending the user related details to Blueshif
     // It is important to save the instance of BlueShiftUserInfo after it has been updated 
     BlueShiftUserInfo.sharedInstance().save()
 
-##Permissions required##
+## Permissions required
 To receive push notification your application need to enable Push Notification in Xcode's Project editor / Capablities tab by switching Push Notification to ON.
 
 To receive silent push notifications your application needs to enable Remote Notifications in Xcode's Project Editor / Capabilities tab by switching Background Modes to ON and checking Remote Notifications.
