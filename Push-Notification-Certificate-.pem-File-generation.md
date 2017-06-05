@@ -16,6 +16,6 @@
 15. Open your keychain access and right click on your push certificate and choose Export: option and save it as .p12 file.
 16. Open terminal in you mac
 17. Move your current directory to the directory where your .p12 file is saved.
-18. and execute the command from current directory
-    `openssl pkcs12 -in BlueShiftPush.p12 -out BlueShiftPush.pem -nodes -clcerts`
+18. and execute the command from current directory  
+    `openssl pkcs12 -in BlueShiftPush.p12 -out BlueShiftPush.pem -nodes -clcerts`  
 where BlueShiftPush.p12 is your saved .p12 file and BlueShiftPush.pem is you destination .pem file.
