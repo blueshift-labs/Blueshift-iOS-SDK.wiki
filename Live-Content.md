@@ -23,3 +23,26 @@ Following are the sample codes for using the live content API from Blueshift SDK
         // handle error here
     }];
 ```
+
+### Swift 3
+```
+import BlueShift_iOS_SDK
+
+BlueShiftLiveContent.fetch(byEmail: "slotName", success: { (dictionary: [AnyHashable : Any]?) in
+            // deal with the response dictionary
+        }, failure: { (error: Error?) in
+            // handle error here
+        })
+        
+        BlueShiftLiveContent.fetch(byCustomerID: "slotName", success: { (dictionary: [AnyHashable : Any]?) in
+            // deal with the response dictionary
+        }, failure: { (error: Error?) in
+            // handle error here
+        })
+        
+        BlueShiftLiveContent.fetch(byDeviceID: "slotName", success: { (dictionary: [AnyHashable : Any]?) in
+            // deal with the response dictionary
+        }, failure: { (error: Error?) in
+            // handle error here
+        })
+```
