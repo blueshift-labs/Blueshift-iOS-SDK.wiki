@@ -19,6 +19,15 @@ These events enable accurate tracking and statistics around push notifications. 
 Called when a push message is received and a notification is displayed to the user.
 
     - (void)trackPushViewedWithParameters:(NSDictionary *)userInfo canBacthThisEvent:(BOOL)isBatchEvent;
+#### Note:- ####
+Ideally 100% notification delivery cannot be tracked by SDK since notification is handled by operating system most of the time.
+Typical scenario above sdk method trigger when push notification comes during app in foreground.
+#### Way to increase notification delivery accuracy ####
+Since the introduction of Notification service extension from iOS 10 upwards we can increase the accuracy value
+Things needed take care
+* Operating system must be iOS 10 +
+* Notification service extension integrated along with the app and SDK method called inside in it.
+* Every push notification payload must contain mutable-content flag with value '1' (for invoking extension)
 
 ### 2. Notification Click ###
 
