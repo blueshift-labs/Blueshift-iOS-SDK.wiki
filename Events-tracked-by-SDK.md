@@ -24,6 +24,7 @@ Ideally 100% notification delivery cannot be tracked by SDK since notification i
 Typical scenario above sdk method trigger when push notification comes during app in foreground.
 #### Way to increase notification delivery accuracy ####
 Since the introduction of Notification service extension from iOS 10 upwards we can increase the accuracy value
+ 
 Things needed take care
 * Operating system must be iOS 10 +
 * Notification service extension integrated along with the app and SDK method called inside in it.
