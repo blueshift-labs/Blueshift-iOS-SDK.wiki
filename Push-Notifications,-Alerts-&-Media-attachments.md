@@ -3,18 +3,34 @@ The SDK supports rendering of simple, interactive and rich push notifications. T
 The application can override this notification framework by implementing its own notification rendering methods. If the application override the framework, it is important to call/implement the [notification events] (https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/Events-tracked-by-SDK#notification-tracking-events) to ensure accurate reporting. Below is an overview of the methods the application should override to implement its own notification framework. 
 
 ### Accessing BlueShift Notification Settings ###
-For getting entire notification settings
+For getting BlueShift notification settings
+
     UIUserNotificationSettings* notificationSettings = [[[BlueShift sharedInstance] pushNotification] notificationSettings];
     [[UIApplication sharedApplication] registerUserNotificationSettings: notificationSettings];
     [[UIApplication sharedApplication] registerForRemoteNotifications];
 
-For getting entire notification categories and notification types
+For getting BlueShift notification categories and notification types
+
     NSSet *categories = [[[BlueShift sharedInstance] pushNotification] notificationCategories];
     UIUserNotificationType types = [[[BlueShift sharedInstance] pushNotification] notificationTypes];
     UIUserNotificationSettings *notificationSettings = [UIUserNotificationSettings settingsForTypes:types categories:categories];
     [[UIApplication sharedApplication] registerUserNotificationSettings: notificationSettings];
     [[UIApplication sharedApplication] registerForRemoteNotifications];
 
+For getting required BlueShift push notification categories
+
+    UIMutableUserNotificationCategory *viewCartCategory = [[[BlueShift sharedInstance] pushNotification] viewCartCategory];
+    UIMutableUserNotificationCategory *buyCategory = [[[BlueShift sharedInstance] pushNotification] buyCategory];
+    UIMutableUserNotificationCategory *oneButtonAlertCategory = [[[BlueShift sharedInstance] pushNotification] oneButtonAlertCategory];
+    UIMutableUserNotificationCategory *twoButtonAlertCategory = [[[BlueShift sharedInstance] pushNotification] twoButtonAlertCategory];
+    UIMutableUserNotificationCategory *carouselCategory = [[[BlueShift sharedInstance] pushNotification] carouselCategory];
+    UIMutableUserNotificationCategory *carouselAnimationCategory = [[[BlueShift sharedInstance] pushNotification] carouselAnimationCategory];
+    
+    NSSet *categories = [NSSet setWithObjects:buyCategory, viewCartCategory, oneButtonAlertCategory, twoButtonAlertCategory, carouselCategory, carouselAnimationCategory, nil];
+    UIUserNotificationType types = [[[BlueShift sharedInstance] pushNotification] notificationTypes];
+    UIUserNotificationSettings *notificationSettings = [UIUserNotificationSettings settingsForTypes:types categories:categories];
+    [[UIApplication sharedApplication] registerUserNotificationSettings: notificationSettings];
+    [[UIApplication sharedApplication] registerForRemoteNotifications];
 
 
 
