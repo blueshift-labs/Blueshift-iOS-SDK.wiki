@@ -2,6 +2,22 @@ The SDK supports rendering of simple, interactive and rich push notifications. T
 
 The application can override this notification framework by implementing its own notification rendering methods. If the application override the framework, it is important to call/implement the [notification events] (https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/Events-tracked-by-SDK#notification-tracking-events) to ensure accurate reporting. Below is an overview of the methods the application should override to implement its own notification framework. 
 
+### Accessing BlueShift Notification Settings ###
+For getting entire notification settings
+    UIUserNotificationSettings* notificationSettings = [[[BlueShift sharedInstance] pushNotification] notificationSettings];
+    [[UIApplication sharedApplication] registerUserNotificationSettings: notificationSettings];
+    [[UIApplication sharedApplication] registerForRemoteNotifications];
+
+For getting entire notification categories and notification types
+    NSSet *categories = [[[BlueShift sharedInstance] pushNotification] notificationCategories];
+    UIUserNotificationType types = [[[BlueShift sharedInstance] pushNotification] notificationTypes];
+    UIUserNotificationSettings *notificationSettings = [UIUserNotificationSettings settingsForTypes:types categories:categories];
+    [[UIApplication sharedApplication] registerUserNotificationSettings: notificationSettings];
+    [[UIApplication sharedApplication] registerForRemoteNotifications];
+
+
+
+
 ### 1. Override Register Remote Notification
 
     - (void)application:(UIApplication*)application didRegisterForRemoteNotificationsWithDeviceToken:(NSData*)deviceToken {
