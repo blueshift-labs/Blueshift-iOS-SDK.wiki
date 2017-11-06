@@ -357,3 +357,23 @@ file will look like this
     }
 
     }
+
+### Handling Push notification from multiple push notification servers ###
+If you are managing notification from multiple servers, BlueShift notifications can be identify by SDK methods inside push notification extensions.
+
+Push notification service extension
+
+    if([[BlueShiftPushNotification sharedInstance] isBlueShiftPushNotification:request]) {
+        self.bestAttemptContent.attachments = [[BlueShiftPushNotification sharedInstance] integratePushNotificationWithMediaAttachementsForRequest:request];
+    } else {
+        // Your Custom code comes here
+    }
+    self.contentHandler(self.bestAttemptContent);
+
+Push notification content extension
+
+    if([self isBlueShiftCarouselPushNotification:notification]) {
+        [self showCarouselForNotfication:notification];
+    } else {    
+        // Perform your codes here
+    }
