@@ -37,6 +37,8 @@ For getting required BlueShift push notification categories
 ### 1. Override Register Remote Notification
 
     - (void)application:(UIApplication*)application didRegisterForRemoteNotificationsWithDeviceToken:(NSData*)deviceToken {
+          [[BlueShift sharedInstance].appDelegate registerForRemoteNotification:deviceToken];
+          // Custom Code Here
     }
 
 
