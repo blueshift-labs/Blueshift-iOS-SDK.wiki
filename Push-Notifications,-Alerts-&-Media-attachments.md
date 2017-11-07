@@ -363,17 +363,52 @@ If you are managing notification from multiple servers, BlueShift notifications 
 
 Push notification service extension
 
+    - (void)didReceiveNotificationRequest:(UNNotificationRequest *)request withContentHandler:(void (^)(UNNotificationContent * _Nonnull))contentHandler {
+    self.contentHandler = contentHandler;
+    self.bestAttemptContent = [request.content mutableCopy];
     if([[BlueShiftPushNotification sharedInstance] isBlueShiftPushNotification:request]) {
         self.bestAttemptContent.attachments = [[BlueShiftPushNotification sharedInstance] integratePushNotificationWithMediaAttachementsForRequest:request];
     } else {
         // Your Custom code comes here
     }
     self.contentHandler(self.bestAttemptContent);
+}
+
+- (void)serviceExtensionTimeWillExpire {
+    // Called just before the extension will be terminated by the system.
+    // Use this as an opportunity to deliver your "best attempt" at modified content, otherwise the original push payload will be used.
+    if([[BlueShiftPushNotification sharedInstance] hasBlueShiftAttachments]) {
+        self.bestAttemptContent.attachments = [BlueShiftPushNotification sharedInstance].attachments;
+    }
+    self.contentHandler(self.bestAttemptContent);
+}
 
 Push notification content extension
 
+    - (void)viewDidLoad {
+    [super viewDidLoad];
+    // Do any required interface initialization here.
+    
+    self.appGroupID = @"group.blueshift.app";
+}
+
+- (void)viewDidAppear:(BOOL)animated {
+    [super viewDidAppear:animated];
+}
+
+- (void)didReceiveNotification:(UNNotification *)notification {
     if([self isBlueShiftCarouselPushNotification:notification]) {
         [self showCarouselForNotfication:notification];
     } else {    
         // Perform your codes here
     }
+}
+
+- (void)didReceiveNotificationResponse:(UNNotificationResponse *)response completionHandler:(void (^)(UNNotificationContentExtensionResponseOption))completion {
+    //Place following codes after your code lines
+    if([self isBlueShiftCarouselActions:response]) {
+        [self setCarouselActionsForResponse:response completionHandler:^(UNNotificationContentExtensionResponseOption option) {
+            completion(option);
+        }];
+    }
+}
