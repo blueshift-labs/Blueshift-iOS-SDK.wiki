@@ -380,15 +380,13 @@ Push notification service extension
       if([[BlueShiftPushNotification sharedInstance] hasBlueShiftAttachments]) {
          self.bestAttemptContent.attachments = [BlueShiftPushNotification sharedInstance].attachments;
       }
-     self.contentHandler(self.bestAttemptContent);
+      self.contentHandler(self.bestAttemptContent);
     }
 
 Push notification content extension
 
     - (void)viewDidLoad {
       [super viewDidLoad];
-      // Do any required interface initialization here.
-    
       self.appGroupID = @"group.blueshift.app";
     }
 
@@ -411,4 +409,4 @@ Push notification content extension
             completion(option);
        }];
       }
-     }
+    }
