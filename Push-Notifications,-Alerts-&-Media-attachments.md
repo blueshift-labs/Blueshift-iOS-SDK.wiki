@@ -374,7 +374,7 @@ Push notification service extension
     self.contentHandler(self.bestAttemptContent);
 }
 
-- (void)serviceExtensionTimeWillExpire {
+    - (void)serviceExtensionTimeWillExpire {
     // Called just before the extension will be terminated by the system.
     // Use this as an opportunity to deliver your "best attempt" at modified content, otherwise the original push payload will be used.
     if([[BlueShiftPushNotification sharedInstance] hasBlueShiftAttachments]) {
@@ -392,19 +392,19 @@ Push notification content extension
     self.appGroupID = @"group.blueshift.app";
 }
 
-- (void)viewDidAppear:(BOOL)animated {
-    [super viewDidAppear:animated];
-}
-
-- (void)didReceiveNotification:(UNNotification *)notification {
-    if([self isBlueShiftCarouselPushNotification:notification]) {
-        [self showCarouselForNotfication:notification];
-    } else {    
-        // Perform your codes here
+    - (void)viewDidAppear:(BOOL)animated {
+      [super viewDidAppear:animated];
     }
-}
 
-- (void)didReceiveNotificationResponse:(UNNotificationResponse *)response completionHandler:(void (^)(UNNotificationContentExtensionResponseOption))completion {
+    - (void)didReceiveNotification:(UNNotification *)notification {
+       if([self isBlueShiftCarouselPushNotification:notification]) {
+          [self showCarouselForNotfication:notification];
+       } else {    
+          // Perform your codes here
+       }
+    }
+
+    - (void)didReceiveNotificationResponse:(UNNotificationResponse *)response completionHandler:(void (^)(UNNotificationContentExtensionResponseOption))completion {
     //Place following codes after your code lines
     if([self isBlueShiftCarouselActions:response]) {
         [self setCarouselActionsForResponse:response completionHandler:^(UNNotificationContentExtensionResponseOption option) {
