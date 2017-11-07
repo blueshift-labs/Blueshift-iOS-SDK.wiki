@@ -372,7 +372,7 @@ Push notification service extension
         // Your Custom code comes here
     }
     self.contentHandler(self.bestAttemptContent);
-}
+    }
 
     - (void)serviceExtensionTimeWillExpire {
     // Called just before the extension will be terminated by the system.
@@ -381,16 +381,16 @@ Push notification service extension
         self.bestAttemptContent.attachments = [BlueShiftPushNotification sharedInstance].attachments;
     }
     self.contentHandler(self.bestAttemptContent);
-}
+   }
 
 Push notification content extension
 
     - (void)viewDidLoad {
-    [super viewDidLoad];
-    // Do any required interface initialization here.
+      [super viewDidLoad];
+      // Do any required interface initialization here.
     
-    self.appGroupID = @"group.blueshift.app";
-}
+      self.appGroupID = @"group.blueshift.app";
+   }
 
     - (void)viewDidAppear:(BOOL)animated {
       [super viewDidAppear:animated];
@@ -411,4 +411,4 @@ Push notification content extension
             completion(option);
         }];
     }
-}
+   }
