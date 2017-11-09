@@ -362,6 +362,14 @@ file will look like this
 If you are managing notification from multiple servers, BlueShift notifications can be identify by SDK methods inside push notification extensions.
 
 Push notification service extension
+for checking push notification received from blueshift server
+    [[BlueShiftPushNotification sharedInstance] isBlueShiftPushNotification:request]
+retun 'true' or 'flase'
+for checking attachments downloaded from blueshift notification or not
+    [[BlueShiftPushNotification sharedInstance] hasBlueShiftAttachments]
+return 'true' or 'false'
+
+Sample Ojbective C code
 
     - (void)didReceiveNotificationRequest:(UNNotificationRequest *)request withContentHandler:(void (^)(UNNotificationContent * _Nonnull))contentHandler {
       self.contentHandler = contentHandler;
@@ -379,6 +387,8 @@ Push notification service extension
       // Use this as an opportunity to deliver your "best attempt" at modified content, otherwise the original push payload will be used.
       if([[BlueShiftPushNotification sharedInstance] hasBlueShiftAttachments]) {
          self.bestAttemptContent.attachments = [BlueShiftPushNotification sharedInstance].attachments;
+      } else {
+         // code here
       }
       self.contentHandler(self.bestAttemptContent);
     }
