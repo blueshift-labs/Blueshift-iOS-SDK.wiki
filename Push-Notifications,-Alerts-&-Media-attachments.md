@@ -401,14 +401,13 @@ Sample Ojbective C code
     }
 
 2. Push notification content extension
-For checking delivered notification is BlueShift carousel push notification
 
-    [self isBlueShiftCarouselPushNotification:notification]       
+For checking delivered notification is BlueShift carousel push notification
+    `[self isBlueShiftCarouselPushNotification:notification]`     
 return 'true' or 'false'
 
 For checking action is from BlueShift carousel notification or not
-
-    [self isBlueShiftCarouselActions:response]
+    `[self isBlueShiftCarouselActions:response]`
 retun 'true' or 'false'
     
 Sample objective C code
