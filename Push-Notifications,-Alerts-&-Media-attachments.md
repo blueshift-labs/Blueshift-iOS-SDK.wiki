@@ -362,10 +362,13 @@ file will look like this
 If you are managing notification from multiple servers, BlueShift notifications can be identify by SDK methods inside push notification extensions.
 
 Push notification service extension
-for checking push notification received from blueshift server
+for checking push notification received from blueshift server 
+ 
     [[BlueShiftPushNotification sharedInstance] isBlueShiftPushNotification:request]
 retun 'true' or 'flase'
-for checking attachments downloaded from blueshift notification or not
+
+for checking attachments downloaded from blueshift notification or not  
+
     [[BlueShiftPushNotification sharedInstance] hasBlueShiftAttachments]
 return 'true' or 'false'
 
