@@ -366,12 +366,12 @@ file will look like this
 If you are managing notification from multiple servers, BlueShift notifications can be identify by SDK methods inside push notification extensions.
 
 1. Push notification service extension
-* for checking push notification received from blueshift server 
+for checking push notification received from blueshift server 
  
     [[BlueShiftPushNotification sharedInstance] isBlueShiftPushNotification:request]
 retun 'true' or 'flase'
 
-* for checking attachments downloaded from blueshift notification or not  
+for checking attachments downloaded from blueshift notification or not  
 
     [[BlueShiftPushNotification sharedInstance] hasBlueShiftAttachments]
 return 'true' or 'false'
@@ -403,11 +403,13 @@ Sample Ojbective C code
 2. Push notification content extension
 
 For checking delivered notification is BlueShift carousel push notification
-    `[self isBlueShiftCarouselPushNotification:notification]`     
+
+    [self isBlueShiftCarouselPushNotification:notification]    
 return 'true' or 'false'
 
 For checking action is from BlueShift carousel notification or not
-    `[self isBlueShiftCarouselActions:response]`
+
+    [self isBlueShiftCarouselActions:response]
 retun 'true' or 'false'
     
 Sample objective C code
