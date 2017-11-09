@@ -3,6 +3,8 @@ The SDK supports rendering of simple, interactive and rich push notifications. T
 The application can override this notification framework by implementing its own notification rendering methods. If the application override the framework, it is important to call/implement the [notification events] (https://github.com/blueshift-labs/Blueshift-iOS-SDK/wiki/Events-tracked-by-SDK#notification-tracking-events) to ensure accurate reporting. Below is an overview of the methods the application should override to implement its own notification framework. 
 
 ### Accessing BlueShift Notification Settings ###
+If iOS app want to override default BlueShift SDK push notification registration or want to send custom push notification from other notification servers along with BlueShift notification, import the BlueShift notificaton settings or categories and mutate with your own custom notification settings and register it
+
 For getting BlueShift notification settings
 
     UIUserNotificationSettings* notificationSettings = [[[BlueShift sharedInstance] pushNotification] notificationSettings];
@@ -16,6 +18,7 @@ For getting BlueShift notification categories and notification types
     UIUserNotificationSettings *notificationSettings = [UIUserNotificationSettings settingsForTypes:types categories:categories];
     [[UIApplication sharedApplication] registerUserNotificationSettings: notificationSettings];
     [[UIApplication sharedApplication] registerForRemoteNotifications];
+If you need your own categories along with BlueShift categories append inside categories set.
 
 For getting required BlueShift push notification categories
 
@@ -31,6 +34,7 @@ For getting required BlueShift push notification categories
     UIUserNotificationSettings *notificationSettings = [UIUserNotificationSettings settingsForTypes:types categories:categories];
     [[UIApplication sharedApplication] registerUserNotificationSettings: notificationSettings];
     [[UIApplication sharedApplication] registerForRemoteNotifications];
+If you need your own categories along with BlueShift categories append inside categories set.
 
 
 
