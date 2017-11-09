@@ -5,13 +5,13 @@ The application can override this notification framework by implementing its own
 ### Accessing BlueShift Notification Settings ###
 If iOS app want to override default BlueShift SDK push notification registration or want to send custom push notification from other notification servers along with BlueShift notification, import the BlueShift notificaton settings or categories and mutate with your own custom notification settings and register it
 
-* For getting BlueShift notification settings
+For getting BlueShift notification settings
 
     UIUserNotificationSettings* notificationSettings = [[[BlueShift sharedInstance] pushNotification] notificationSettings];
     [[UIApplication sharedApplication] registerUserNotificationSettings: notificationSettings];
     [[UIApplication sharedApplication] registerForRemoteNotifications];
 
-* For getting BlueShift notification categories and notification types
+For getting BlueShift notification categories and notification types
 
     NSSet *categories = [[[BlueShift sharedInstance] pushNotification] notificationCategories];
     UIUserNotificationType types = [[[BlueShift sharedInstance] pushNotification] notificationTypes];
@@ -20,7 +20,7 @@ If iOS app want to override default BlueShift SDK push notification registration
     [[UIApplication sharedApplication] registerForRemoteNotifications];
 If you need your own categories along with BlueShift categories append inside categories set.
 
-* For getting required BlueShift push notification categories
+For getting required BlueShift push notification categories
 
     UIMutableUserNotificationCategory *viewCartCategory = [[[BlueShift sharedInstance] pushNotification] viewCartCategory];
     UIMutableUserNotificationCategory *buyCategory = [[[BlueShift sharedInstance] pushNotification] buyCategory];
@@ -401,11 +401,11 @@ Sample Ojbective C code
     }
 
 2. Push notification content extension
-* For checking delivered notification is BlueShift carousel push notification
+For checking delivered notification is BlueShift carousel push notification
     [self isBlueShiftCarouselPushNotification:notification]       
 return 'true' or 'false'
 
-* For checking action is from BlueShift carousel notification or not
+For checking action is from BlueShift carousel notification or not
     [self isBlueShiftCarouselActions:response]
 retun 'true' or 'false'
     
