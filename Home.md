@@ -1,5 +1,5 @@
 > ## ⚠️ This Wiki is deprecated.
-> Please refer the [official documentation](https://developer.blueshift.com/docs/about-blueshifts-android-sdk).
+> Please refer the [official documentation](https://developer.blueshift.com/docs/about-the-blueshift-ios-sdk).
 
 
 ## Blueshift-iOS-SDK ##
